@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createToken } from './token-generator.service';
 
 describe('token-generator', () => {
@@ -95,4 +95,29 @@ describe('token-generator', () => {
       expect(token).toMatch(/^[a-zA-Z]+$/);
     });
   });
+});
+
+it('rejects the incomplete uint32 interval before sampling distinct Unicode symbols', () => {
+  const rng = vi.spyOn(crypto, 'getRandomValues').mockImplementation((buffer) => {
+    (buffer as Uint32Array).set([0xFFFFFFFF, 0, 1, 2]);
+    return buffer;
+  });
+  try {
+    expect(createToken({ alphabet: 'aa😀b', length: 3 })).toBe('a😀b');
+  }
+  finally {
+    rng.mockRestore();
+  }
+});
+
+it('fails closed when Web Crypto fails', () => {
+  const rng = vi.spyOn(crypto, 'getRandomValues').mockImplementation(() => {
+    throw new Error('Randomness unavailable');
+  });
+  try {
+    expect(() => createToken({ length: 10 })).toThrow('Randomness unavailable');
+  }
+  finally {
+    rng.mockRestore();
+  }
 });
