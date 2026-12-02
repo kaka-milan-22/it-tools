@@ -37,6 +37,7 @@
     "release": "node ./scripts/release.mjs"
   },
   "dependencies": {
+    "@noble/hashes": "1.8.0",
     "@scure/bip39": "1.6.0",
     "@it-tools/oggen": "^1.3.0",
     "@regexper/render": "^1.0.0",

@@ -13,17 +13,20 @@ import {
 } from 'crypto-js';
 
 import { convertHexToBin } from '../hash-text/hash-text.service';
+
+import { isSha3Algorithm, sha3Algorithms, sha3Digest } from '../hash-text/sha3.service';
+import type { Sha3Algorithm } from '../hash-text/sha3.service';
 import { useCopy } from '@/composable/copy';
 
 const algos = {
-  MD5: HmacMD5,
-  RIPEMD160: HmacRIPEMD160,
-  SHA1: HmacSHA1,
-  SHA3: HmacSHA3,
-  SHA224: HmacSHA224,
-  SHA256: HmacSHA256,
-  SHA384: HmacSHA384,
-  SHA512: HmacSHA512,
+  'MD5': HmacMD5,
+  'RIPEMD160': HmacRIPEMD160,
+  'SHA1': HmacSHA1,
+  'Keccak-512': HmacSHA3,
+  'SHA224': HmacSHA224,
+  'SHA256': HmacSHA256,
+  'SHA384': HmacSHA384,
+  'SHA512': HmacSHA512,
 } as const;
 
 type Encoding = keyof typeof enc | 'Bin';
@@ -37,10 +40,10 @@ function formatWithEncoding(words: lib.WordArray, encoding: Encoding) {
 
 const plainText = ref('');
 const secret = ref('');
-const hashFunction = ref<keyof typeof algos>('SHA256');
+const hashFunction = ref<keyof typeof algos | Sha3Algorithm>('SHA256');
 const encoding = ref<Encoding>('Hex');
 const hmac = computed(() =>
-  formatWithEncoding(algos[hashFunction.value](plainText.value, secret.value), encoding.value),
+  formatWithEncoding(isSha3Algorithm(hashFunction.value) ? sha3Digest(hashFunction.value, plainText.value, secret.value) : algos[hashFunction.value](plainText.value, secret.value), encoding.value),
 );
 const { copy } = useCopy({ source: hmac });
 </script>
@@ -55,7 +58,7 @@ const { copy } = useCopy({ source: hmac });
         v-model:value="hashFunction" label="Hashing function"
         flex-1
         placeholder="Select an hashing function..."
-        :options="Object.keys(algos).map((label) => ({ label, value: label }))"
+        :options="[...Object.keys(algos), ...Object.keys(sha3Algorithms)].map((label) => ({ label, value: label }))"
       />
       <c-select
         v-model:value="encoding" label="Output encoding"
@@ -87,5 +90,6 @@ const { copy } = useCopy({ source: hmac });
         Copy HMAC
       </c-button>
     </div>
+    <p>The previous SHA3 result is available as Keccak-512. SHA3-224 through SHA3-512 use FIPS 202.</p>
   </div>
 </template>
