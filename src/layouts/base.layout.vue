@@ -8,15 +8,18 @@ import { storeToRefs } from 'pinia';
 import HeroGradient from '../assets/hero-gradient.svg?component';
 import MenuLayout from '../components/MenuLayout.vue';
 import NavbarButtons from '../components/NavbarButtons.vue';
+import SiteGuide from '@/components/SiteGuide.vue';
 import { useStyleStore } from '@/stores/style.store';
 import { config } from '@/config';
 import type { ToolCategory } from '@/tools/tools.types';
 import { useToolStore } from '@/tools/tools.store';
 import { useTracker } from '@/modules/tracker/tracker.services';
-import CollapsibleToolMenu from '@/components/CollapsibleToolMenu.vue';
+
+const CollapsibleToolMenu = defineAsyncComponent(() => import('@/components/CollapsibleToolMenu.vue'));
 
 const themeVars = useThemeVars();
 const styleStore = useStyleStore();
+const isDevelopment = import.meta.env.DEV;
 const version = config.app.version;
 const commitSha = config.app.lastCommitSha.slice(0, 7);
 
@@ -49,7 +52,7 @@ const tools = computed<ToolCategory[]>(() => [
       </RouterLink>
 
       <div class="sider-content">
-        <div v-if="styleStore.isSmallScreen" flex flex-col items-center>
+        <div v-if="styleStore.isSmallScreen && !styleStore.isMenuCollapsed" flex flex-col items-center>
           <locale-selector w="90%" />
 
           <div flex justify-center>
@@ -57,13 +60,13 @@ const tools = computed<ToolCategory[]>(() => [
           </div>
         </div>
 
-        <CollapsibleToolMenu :tools-by-category="tools" />
+        <CollapsibleToolMenu v-if="!styleStore.isSmallScreen || !styleStore.isMenuCollapsed" :tools-by-category="tools" />
 
         <div class="footer">
           <div>
             IT-Tools
 
-            <c-link target="_blank" rel="noopener" :href="`https://github.com/CorentinTh/it-tools/tree/v${version}`">
+            <c-link target="_blank" rel="noopener" href="https://github.com/CorentinTh/it-tools/releases">
               v{{ version }}
             </c-link>
 
@@ -73,7 +76,7 @@ const tools = computed<ToolCategory[]>(() => [
                 target="_blank"
                 rel="noopener"
                 type="primary"
-                :href="`https://github.com/CorentinTh/it-tools/tree/${commitSha}`"
+                :href="`https://github.com/kaka-milan-22/it-tools/commit/${commitSha}`"
               >
                 {{ commitSha }}
               </c-link>
@@ -107,7 +110,7 @@ const tools = computed<ToolCategory[]>(() => [
         </c-tooltip>
 
         <c-tooltip :tooltip="$t('home.uiLib')" position="bottom">
-          <c-button v-if="config.app.env === 'development'" to="/c-lib" circle variant="text" :aria-label="$t('home.uiLib')">
+          <c-button v-if="isDevelopment" to="/c-lib" circle variant="text" :aria-label="$t('home.uiLib')">
             <icon-mdi:brush-variant text-20px />
           </c-button>
         </c-tooltip>
@@ -120,7 +123,7 @@ const tools = computed<ToolCategory[]>(() => [
           <NavbarButtons v-if="!styleStore.isSmallScreen" />
         </div>
 
-        <c-tooltip position="bottom" :tooltip="$t('home.support')">
+        <c-tooltip position="bottom" tooltip="Support the upstream IT-Tools author">
           <c-button
             round
             href="https://www.buymeacoffee.com/cthmsst"
@@ -130,12 +133,13 @@ const tools = computed<ToolCategory[]>(() => [
             :bordered="false"
             @click="() => tracker.trackEvent({ eventName: 'Support button clicked' })"
           >
-            {{ $t('home.buyMeACoffee') }}
+            {{ $t('home.buyMeACoffee') }} · Corentin
             <NIcon v-if="!styleStore.isSmallScreen" :component="Heart" ml-2 />
           </c-button>
         </c-tooltip>
       </div>
       <slot />
+      <SiteGuide />
     </template>
   </MenuLayout>
 </template>

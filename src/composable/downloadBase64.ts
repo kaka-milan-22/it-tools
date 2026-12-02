@@ -1,6 +1,7 @@
-import { extension as getExtensionFromMimeType, extension as getMimeTypeFromExtension } from 'mime-types';
+import { types as extensionTypes, extension as getExtensionFromMimeType } from 'mime-types';
 import type { Ref } from 'vue';
 import _ from 'lodash';
+import { removePotentialDataAndMimePrefix } from '@/utils/base64';
 
 export {
   getMimeTypeFromBase64,
@@ -8,6 +9,17 @@ export {
   useDownloadFileFromBase64, useDownloadFileFromBase64Refs,
   previewImageFromBase64,
 };
+
+function getMimeTypeFromExtension(extension: string) {
+  return extensionTypes[extension.replace(/^\./, '').toLowerCase()] || 'application/octet-stream';
+}
+
+function createFileUrl(value: string, fallbackType: string) {
+  const raw = value.trim();
+  const { mimeType } = getMimeTypeFromBase64({ base64String: raw });
+  const bytes = Uint8Array.from(atob(removePotentialDataAndMimePrefix(raw)), char => char.charCodeAt(0));
+  return URL.createObjectURL(new Blob([bytes], { type: mimeType || fallbackType }));
+}
 
 const commonMimeTypesSignatures = {
   'JVBERi0': 'application/pdf',
@@ -55,12 +67,6 @@ function downloadFromBase64({ sourceValue, filename, extension, fileMimeType }:
 
   const defaultExtension = extension ?? 'txt';
   const { mimeType } = getMimeTypeFromBase64({ base64String: sourceValue });
-  let base64String = sourceValue;
-  if (!mimeType) {
-    const targetMimeType = fileMimeType ?? getMimeTypeFromExtension(defaultExtension);
-    base64String = `data:${targetMimeType};base64,${sourceValue}`;
-  }
-
   const cleanExtension = extension ?? getFileExtensionFromMimeType(
     { mimeType, defaultExtension });
   let cleanFileName = filename ?? `file.${cleanExtension}`;
@@ -69,9 +75,11 @@ function downloadFromBase64({ sourceValue, filename, extension, fileMimeType }:
   }
 
   const a = document.createElement('a');
-  a.href = base64String;
+  const url = createFileUrl(sourceValue, fileMimeType || getMimeTypeFromExtension(defaultExtension));
+  a.href = url;
   a.download = cleanFileName;
   a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
 function useDownloadFileFromBase64(
@@ -100,7 +108,9 @@ function previewImageFromBase64(base64String: string): HTMLImageElement {
   }
 
   const img = document.createElement('img');
-  img.src = base64String;
+  const url = createFileUrl(base64String, 'application/octet-stream');
+  img.onload = img.onerror = () => URL.revokeObjectURL(url);
+  img.src = url;
 
   const container = document.createElement('div');
   container.appendChild(img);

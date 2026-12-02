@@ -1,0 +1,108 @@
+{
+  "Crypto": [
+    "token-generator",
+    "hash-text",
+    "bcrypt",
+    "uuid-generator",
+    "ulid-generator",
+    "encryption",
+    "bip39-generator",
+    "hmac-generator",
+    "rsa-key-pair-generator",
+    "password-strength-analyser",
+    "pdf-signature-checker"
+  ],
+  "Converter": [
+    "date-time-converter",
+    "integer-base-converter",
+    "roman-numeral-converter",
+    "base64-string-converter",
+    "base64-file-converter",
+    "color-converter",
+    "case-converter",
+    "text-to-nato-alphabet",
+    "text-to-binary",
+    "text-to-unicode",
+    "yaml-to-json-converter",
+    "yaml-to-toml",
+    "json-to-yaml-converter",
+    "json-to-toml",
+    "list-converter",
+    "toml-to-json",
+    "toml-to-yaml",
+    "xml-to-json",
+    "json-to-xml",
+    "markdown-to-html"
+  ],
+  "Web": [
+    "url-encoder",
+    "html-entities",
+    "url-parser",
+    "device-information",
+    "basic-auth-generator",
+    "meta-tag-generator",
+    "otp-code-generator-and-validator",
+    "mime-types",
+    "jwt-parser",
+    "keycode-info",
+    "slugify-string",
+    "html-wysiwyg-editor",
+    "user-agent-parser",
+    "http-status-codes",
+    "json-diff",
+    "safelink-decoder"
+  ],
+  "Images and videos": [
+    "qr-code-generator",
+    "wifi-qr-code-generator",
+    "svg-placeholder-generator",
+    "camera-recorder"
+  ],
+  "Development": [
+    "git-memo",
+    "random-port-generator",
+    "crontab-generator",
+    "json-viewer",
+    "json-minify",
+    "json-to-csv",
+    "sql-prettify",
+    "chmod-calculator",
+    "docker-run-to-docker-compose-converter",
+    "xml-formatter",
+    "yaml-viewer",
+    "email-normalizer",
+    "regex-tester",
+    "regex-memo"
+  ],
+  "Network": [
+    "ipv4-subnet-calculator",
+    "ipv4-address-converter",
+    "ipv4-range-expander",
+    "mac-address-lookup",
+    "mac-address-generator",
+    "ipv6-ula-generator"
+  ],
+  "Math": [
+    "math-evaluator",
+    "eta-calculator",
+    "percentage-calculator"
+  ],
+  "Measurement": [
+    "chronometer",
+    "temperature-converter",
+    "benchmark-builder"
+  ],
+  "Text": [
+    "lorem-ipsum-generator",
+    "text-statistics",
+    "emoji-picker",
+    "string-obfuscator",
+    "text-diff",
+    "numeronym-generator",
+    "ascii-text-drawer"
+  ],
+  "Data": [
+    "phone-parser-and-formatter",
+    "iban-validator-and-parser"
+  ]
+}

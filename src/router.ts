@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
+import informationPages from '../content/site-pages.json';
 import { layouts } from './layouts/index';
-import HomePage from './pages/Home.page.vue';
 import NotFound from './pages/404.page.vue';
 import { tools } from './tools';
 import { config } from './config';
@@ -24,18 +24,24 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      component: HomePage,
+      component: () => import('./pages/Home.page.vue'),
     },
-    {
-      path: '/about',
-      name: 'about',
-      component: () => import('./pages/About.vue'),
-    },
+    ...Object.keys(informationPages).map(name => ({
+      path: `/${name}`, name, component: () => import('./pages/Information.vue'),
+    })),
     ...toolsRoutes,
     ...toolsRedirectRoutes,
-    ...(config.app.env === 'development' ? demoRoutes : []),
+    ...(import.meta.env.DEV ? demoRoutes : []),
     { path: '/:pathMatch(.*)*', name: 'NotFound', component: NotFound },
   ],
+});
+
+// A route transition replaces the document, including its CSP and third-party realm.
+router.beforeEach((to, from) => {
+  if (from.matched.length && to.path !== from.path) {
+    window.location.assign(router.resolve(to).href);
+    return false;
+  }
 });
 
 export default router;

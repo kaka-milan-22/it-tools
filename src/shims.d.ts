@@ -39,3 +39,9 @@ declare module 'pdf-signature-reader' {
 
   export default verifySignature;
 }
+
+declare module '*.yml' {
+  import type { DefineLocaleMessage } from 'vue-i18n';
+  const messages: DefineLocaleMessage;
+  export default messages;
+}

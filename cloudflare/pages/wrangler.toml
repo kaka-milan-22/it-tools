@@ -1,0 +1,4 @@
+# Explicit local Pages preview; the Git integration uses its Dashboard settings.
+name = "it-tools"
+compatibility_date = "2026-04-01"
+pages_build_output_dir = "../../dist"

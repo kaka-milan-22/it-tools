@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from 'fs/promises';
+import { mkdir, writeFile } from 'fs/promises';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -12,7 +12,6 @@ if (!toolName) {
   throw new Error('Please specify a toolname.');
 }
 
-const toolNameCamelCase = toolName.replace(/-./g, (x) => x[1].toUpperCase());
 const toolNameTitleCase = toolName[0].toUpperCase() + toolName.slice(1).replace(/-/g, ' ');
 const toolDir = join(toolsDir, toolName);
 
@@ -96,9 +95,4 @@ test.describe('Tool - ${toolNameTitleCase}', () => {
 `,
 );
 
-const toolsIndex = join(toolsDir, 'index.ts');
-const indexContent = await readFile(toolsIndex, { encoding: 'utf-8' }).then((r) => r.split('\n'));
-
-indexContent.splice(3, 0, `import { tool as ${toolNameCamelCase} } from './${toolName}';`);
-writeFile(toolsIndex, indexContent.join('\n'));
-console.log(`Added import in: ${toolsIndex}`);
+console.log(`Register ${toolName} in src/tools/categories.json and add its guide to content/tool-guides.tsv.`);

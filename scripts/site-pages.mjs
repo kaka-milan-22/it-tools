@@ -1,0 +1,172 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { parse } from 'yaml';
+
+const read = path => readFileSync(path, 'utf8');
+const escape = text => String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const tag = (label, href) => `<a href="${escape(href)}">${escape(label)}</a>`;
+const paragraph = value => `<p>${escape(value)}</p>`;
+
+// Only these reference documents can opt in. New routes are private by default.
+const descriptions = {
+  'json-prettify': 'Format JSON or JSON5, sort nested object keys and adjust indentation before comparing API responses or configuration files.',
+  'base64-string-converter': 'Encode text as Base64 or decode it back to text. Standard and URL-safe alphabets have independent controls.',
+  'jwt-parser': 'Inspect the header and payload of a JSON Web Token in your browser. Read claims and timestamps without submitting a bearer token to a server.',
+  'hash-text': 'Compare text digests including SHA-256, SHA-512 and legacy hashes. Display the same digest in hexadecimal, binary, Base64 or Base64url.',
+  'uuid-generator': 'Generate v1, v3, v4, v5 or NIL UUIDs for fixtures and database keys. Use a namespace and name for repeatable identifiers.',
+  'crontab-generator': 'Read a cron schedule in plain language. Check weekday numbering, optional seconds and 12- or 24-hour display before configuring a job.',
+  'ipv4-subnet-calculator': 'Calculate the network, mask, broadcast address and address range for an IPv4 CIDR block directly in your browser.',
+  'yaml-prettify': 'Reformat YAML mappings and sequences, adjust indentation and optionally sort keys for configuration review.',
+};
+
+const referencePages = new Set(['git-memo', 'regex-memo']);
+export function sitePages(base, env) {
+  if (!/^\/(?:[\w-]+\/)*$/.test(base)) throw new Error('BASE_URL must be a directory path');
+  const origin = new URL(env.SITE_ORIGIN || 'https://tools.kakacn.com');
+  if (origin.protocol !== 'https:' || origin.href !== origin.origin + '/') throw new Error('Invalid SITE_ORIGIN');
+  if (origin.hostname === 'it-tools.tech') throw new Error('SITE_ORIGIN points to the upstream site');
+  const token = env.CLOUDFLARE_ANALYTICS_TOKEN || '';
+  if (token && !/^[\da-f]{32}$/i.test(token)) throw new Error('Invalid Cloudflare beacon token');
+  const guides = new Map(read('content/tool-guides.tsv').trim().split('\n').map(row => {
+    const [slug, usage, detail, related] = row.split('\t');
+    return [slug, { usage, detail, related: related.split(',') }];
+  }));
+  const messages = parse(read('locales/en.yml')).tools;
+  const categories = JSON.parse(read('src/tools/categories.json'));
+  const tools = new Map();
+  const redirects = [];
+  for (const directory of Object.values(categories).flat()) {
+    const entry = read(`src/tools/${directory}/index.ts`);
+    const slug = entry.match(/path: '\/([\w-]+)'/)[1];
+    if (tools.has(slug)) throw new Error('Duplicate public tool route: ' + slug);
+    const field = key => entry.match(new RegExp(key + ": '([^']+)'"))?.[1] || messages[slug]?.[key === 'name' ? 'title' : key];
+    const guide = guides.get(slug);
+    if (!guide || !field('name') || !field('description')) throw new Error('Missing tool content: ' + slug);
+    const component = entry.match(/component: \(\) => import\('\.\/([^']+)'\)/)?.[1];
+    tools.set(slug, { title: field('name'), desc: descriptions[slug] || field('description'), component: '/src/tools/' + directory + '/' + component, ...guide });
+    for (const [, alias] of (entry.match(/redirectFrom: \[([^\]]+)\]/)?.[1] || '').matchAll(/'\/([\w-]+)'/g)) redirects.push([alias, slug]);
+  }
+  if (tools.size !== guides.size) throw new Error('Unregistered tool guide');
+  const info = JSON.parse(read('content/site-pages.json'));
+  const link = (label, slug) => tag(label, base + slug);
+  const footer = '<nav aria-label="Site information">' + Object.entries(info).map(([slug, [title]]) => link(title, slug)).join(' · ') + '</nav>';
+  const output = new Map();
+  const sitemap = [];
+  function page(slug, title, desc, body, kind) {
+    const url = origin.origin + base + slug;
+    const safe = referencePages.has(slug);
+    const crumbs = [{ '@type': 'ListItem', position: 1, name: 'IT Tools', item: origin.origin + base }];
+    if (slug) crumbs.push({ '@type': 'ListItem', position: 2, name: title, item: url });
+    const schema = { '@context': 'https://schema.org', '@graph': [
+      { '@type': kind, name: title, description: desc, url, ...(kind === 'WebApplication' ? { applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', browserRequirements: 'JavaScript' } : {}) },
+      { '@type': 'BreadcrumbList', itemListElement: crumbs },
+    ] };
+    const fullTitle = slug ? title + ' - IT Tools' : title;
+    const attrs = safe ? ` data-reference-path="${base}${slug}" data-beacon="${token}"` : '';
+    const csp = [
+      "default-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'none'",
+      "style-src 'self' 'unsafe-inline'", "worker-src 'self' blob:", "media-src 'self' blob: data:",
+      "font-src 'self' data:", "script-src 'self'" + (safe && token ? ' https://static.cloudflareinsights.com' : ''),
+      "connect-src 'self'" + (safe && token ? ' https://cloudflareinsights.com' : ''),
+      "img-src 'self' data: blob:",
+      "frame-src 'self' blob:",
+    ].join('; ');
+    const meta = (attr, name, content) => `<meta ${attr}="${name}" content="${escape(content)}">`;
+    const head = [
+      meta('http-equiv', 'Content-Security-Policy', csp), `<title>${escape(fullTitle)}</title>`,
+      meta('name', 'description', desc), `<link rel="canonical" href="${escape(url)}">`,
+      ...Object.entries({ title: fullTitle, description: desc, type: 'website', url, image: origin.origin + base + 'social-card.png' }).map(([key, val]) => meta('property', 'og:' + key, val)),
+      ...Object.entries({ card: 'summary_large_image', title: fullTitle, description: desc, image: origin.origin + base + 'social-card.png' }).map(([key, val]) => meta('name', 'twitter:' + key, val)),
+      !slug && env.GOOGLE_SITE_VERIFICATION ? meta('name', 'google-site-verification', env.GOOGLE_SITE_VERIFICATION) : '',
+      '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>',
+    ].join('\n');
+    const bread = slug ? `<nav aria-label="Breadcrumb">${link('IT Tools', '')} / <span aria-current="page">${escape(title)}</span></nav>` : '';
+    const article = `<article class="site-guide" id="site-guide"${attrs}>${bread}${body}${footer}</article>`;
+    output.set((slug || 'index') + '.html', { head, csp, body: `<main class="site-intro"><h1>${escape(title)}</h1>${paragraph(desc)}</main>${article}` });
+    sitemap.push(url);
+  }
+  page('', 'IT Tools for developers', 'Browser tools for formatting data, inspecting network ranges and converting developer files.', '<h2>Tool directory</h2>' + [...tools].map(([s, t]) => link(t.title, s)).join(' · '), 'CollectionPage');
+  for (const [slug, tool] of tools) {
+    const links = tool.related.map(s => link(tools.get(s).title, s));
+    page(slug, tool.title, tool.desc, '<h2>Worked example</h2>' + paragraph(tool.usage) + '<h2>How it works and what to check</h2>' + paragraph(tool.detail) + '<h2>Related tools</h2>' + links.join(' · '), 'WebApplication');
+  }
+  for (const [slug, [title, intro, detail]] of Object.entries(info)) {
+    let extra = '';
+    if (slug === 'attribution') extra = [tag('Upstream project', 'https://github.com/CorentinTh/it-tools'), tag('Deployment source', 'https://github.com/kaka-milan-22/it-tools'), link('GNU GPL v3', 'LICENSE.txt')].join(' · ');
+    if (slug === 'contact') {
+      const contact = env.SITE_CONTACT_URL && new URL(env.SITE_CONTACT_URL);
+      if (contact && !['mailto:', 'https:'].includes(contact.protocol)) throw new Error('Invalid SITE_CONTACT_URL');
+      extra = contact ? tag('Contact the site operator', contact.href) : paragraph('A public operator contact has not yet been supplied.');
+    }
+    page(slug, title, intro, '<h2>' + escape(title) + '</h2>' + paragraph(detail) + extra, slug === 'contact' ? 'ContactPage' : slug === 'about' ? 'AboutPage' : 'WebPage');
+  }
+  return {
+    name: 'static-site-pages', enforce: 'post',
+    configureServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const slug = new URL(req.url, 'http://localhost').pathname.slice(base.length);
+        if (slug && (output.has(slug + '.html') || redirects.some(([alias]) => alias === slug) || slug.startsWith('c-'))) req.url = base + 'index.html';
+        next();
+      });
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const url = new URL(req.url, 'http://localhost');
+        const slug = url.pathname.slice(base.length);
+        const target = redirects.find(([alias]) => alias === slug);
+        if (target) {
+          res.writeHead(301, { Location: base + target[1] });
+          res.end();
+          return;
+        }
+        if (output.has(slug + '.html')) req.url = base + slug + '.html' + url.search;
+        next();
+      });
+    },
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html, context) {
+        if (!context.server) return html;
+        const path = (context.originalUrl || context.path).split('?')[0].slice(base.length).replace(/\/$/, '');
+        const doc = output.get((path || 'index') + '.html');
+        return doc ? html.replace('<!--site-head-->', () => doc.head.replace(/<meta http-equiv="Content-Security-Policy"[^>]+>/, '')).replace('<!--site-page-->', () => doc.body) : html;
+      },
+    },
+    generateBundle(_, bundle) {
+      const template = bundle['index.html'].source;
+      const emit = (fileName, source) => this.emitFile({ type: 'asset', fileName, source });
+      for (const [name, { head, body }] of output) {
+        const component = tools.get(name.slice(0, -5))?.component;
+        const chunk = component && Object.values(bundle).find(asset => asset.type === 'chunk' && asset.facadeModuleId?.endsWith(component));
+        const preload = chunk ? [...new Set([chunk.fileName, ...chunk.imports])].map(file => `<link rel="modulepreload" href="${base}${file}">`).join('') : '';
+        const html = template.replace('</head>', () => preload + '</head>').replace('<!--site-head-->', () => head).replace('<!--site-page-->', () => body);
+        if (name === 'index.html') bundle[name].source = html;
+        else emit(name, html);
+      }
+      emit('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + sitemap.map(url => '<url><loc>' + escape(url) + '</loc></url>').join('') + '</urlset>');
+      emit('robots.txt', 'User-agent: *\nDisallow:\n\nSitemap: ' + origin.origin + base + 'sitemap.xml\n');
+      emit('404.html', '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width"><title>Page not found | IT Tools</title><body style="background:#191b20;color:#e4e4e2;font:1rem system-ui;padding:2rem"><h1>Page not found</h1>' + link('Browse tools', '') + '</body></html>');
+      emit('LICENSE.txt', read('LICENSE'));
+      emit('figlet/LICENSE.txt', read('node_modules/figlet/LICENSE.txt'));
+      emit('_redirects', redirects.map(([alias, slug]) => `${base}${alias} ${base}${slug} 301`).join('\n') + '\n');
+      const basePolicy = output.get('index.html').csp;
+      const policyOverrides = [...referencePages].flatMap(slug => {
+        const policy = output.get(slug + '.html').csp;
+        return policy === basePolicy ? [] : [`${base}${slug}\n  ! Content-Security-Policy\n  Content-Security-Policy: ${policy}`];
+      });
+      emit('_headers', `/*
+  Content-Security-Policy: ${basePolicy}
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+${base}assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+${policyOverrides.join('\n\n')}
+`);
+      for (const font of readdirSync('node_modules/figlet/fonts').filter(n => n.endsWith('.flf'))) emit('figlet/' + font, readFileSync('node_modules/figlet/fonts/' + font));
+    },
+  };
+}

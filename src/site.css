@@ -1,0 +1,14 @@
+.site-intro, .site-guide { max-width: 640px; margin: 2rem auto; padding: 0 16px; overflow-wrap: anywhere; font: 1rem/1.65 system-ui, sans-serif; }
+.site-guide h2 { margin: 1.3em 0 .35em; font-size: 1.22rem; }
+.site-guide nav { margin: 1.2em 0; }
+.site-guide a, .site-intro a { color: #39845b; text-underline-offset: .16em; }
+.dark .site-guide a, #app:not([data-v-app]) a { color: #84cba8; }
+html:has(#app:not([data-v-app])) { background: #1a1b1e; color: #e4e4e2; }
+#app:not([data-v-app]) .site-intro h1 { font-size: 40px; line-height: 1.1; font-weight: 400; }
+@media (max-width: 700px) { #app:not([data-v-app]) .site-intro { margin: 5.5rem 10px 0; } }
+
+@media (scripting: enabled) {
+  #app:not([data-v-app]):has(.site-guide [aria-label="Breadcrumb"]) .site-intro { min-height: 85vh; }
+}
+
+#app { display: flow-root; }

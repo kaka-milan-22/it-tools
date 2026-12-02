@@ -9,7 +9,7 @@ const output = ref('');
 const errored = ref(false);
 const processing = ref(false);
 
-figlet.defaults({ fontPath: '//unpkg.com/figlet@1.6.0/fonts/' });
+figlet.defaults({ fontPath: import.meta.env.DEV ? '/node_modules/figlet/fonts' : `${import.meta.env.BASE_URL}figlet` });
 
 watchEffect(async () => {
   processing.value = true;

@@ -1,0 +1,8 @@
+# Equivalent assets-only Workers target. Select explicitly with --config.
+name = "it-tools"
+compatibility_date = "2026-04-01"
+
+[assets]
+directory = "./dist"
+html_handling = "drop-trailing-slash"
+not_found_handling = "404-page"

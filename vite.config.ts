@@ -16,10 +16,13 @@ import markdown from 'vite-plugin-vue-markdown';
 import svgLoader from 'vite-svg-loader';
 import { configDefaults } from 'vitest/config';
 
+import { sitePages } from './scripts/site-pages.mjs';
+
 const baseUrl = process.env.BASE_URL ?? '/';
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  appType: 'mpa',
   plugins: [
     VueI18n({
       runtimeOnly: true,
@@ -56,33 +59,43 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       strategies: 'generateSW',
+      workbox: {
+        navigateFallback: null,
+        globPatterns: ['*.html', 'assets/**/*.{js,css,woff2}', '*.{ico,png,svg}'],
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+        runtimeCaching: [
+          { urlPattern: ({ request, url, sameOrigin }) => sameOrigin && request.mode === 'navigate' && !url.search, handler: 'NetworkFirst', options: { cacheName: 'tool-documents', cacheableResponse: { statuses: [200] } } },
+          { urlPattern: ({ url, sameOrigin }) => sameOrigin && /\/(assets|figlet)\//.test(url.pathname), handler: 'CacheFirst', options: { cacheName: 'tool-assets', expiration: { maxEntries: 500 } } },
+        ],
+      },
       manifest: {
         name: 'IT Tools',
         description: 'Aggregated set of useful tools for developers.',
         display: 'standalone',
-        lang: 'fr-FR',
-        start_url: `${baseUrl}?utm_source=pwa&utm_medium=pwa`,
+        lang: 'en',
+        scope: baseUrl,
+        start_url: baseUrl,
         orientation: 'any',
         theme_color: '#18a058',
-        background_color: '#f1f5f9',
+        background_color: '#1a1b1e',
         icons: [
           {
-            src: '/favicon-16x16.png',
+            src: `${baseUrl}favicon-16x16.png`,
             type: 'image/png',
             sizes: '16x16',
           },
           {
-            src: '/favicon-32x32.png',
+            src: `${baseUrl}favicon-32x32.png`,
             type: 'image/png',
             sizes: '32x32',
           },
           {
-            src: '/android-chrome-192x192.png',
+            src: `${baseUrl}android-chrome-192x192.png`,
             sizes: '192x192',
             type: 'image/png',
           },
           {
-            src: '/android-chrome-512x512.png',
+            src: `${baseUrl}android-chrome-512x512.png`,
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any maskable',
@@ -97,6 +110,7 @@ export default defineConfig({
       resolvers: [NaiveUiResolver(), IconsResolver({ prefix: 'icon' })],
     }),
     Unocss(),
+    sitePages(baseUrl, process.env),
   ],
   base: baseUrl,
   resolve: {

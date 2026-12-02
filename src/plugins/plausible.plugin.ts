@@ -3,6 +3,7 @@ import { noop } from 'lodash';
 import Plausible from 'plausible-tracker';
 import type { App } from 'vue';
 import { config } from '@/config';
+import { referenceScriptsAllowed } from '@/referencePrivacy';
 
 function createFakePlausibleInstance(): Pick<ReturnType<typeof Plausible>, 'trackEvent' | 'enableAutoPageviews'> {
   return {
@@ -21,7 +22,7 @@ function createPlausibleInstance({
     trackLocalhost: boolean
   }
 }) {
-  if (config.isTrackerEnabled) {
+  if (config.isTrackerEnabled && referenceScriptsAllowed()) {
     return Plausible(config);
   }
 

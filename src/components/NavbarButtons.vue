@@ -7,7 +7,7 @@ const { isDarkTheme } = toRefs(styleStore);
 </script>
 
 <template>
-  <c-tooltip :tooltip="$t('home.nav.github')" position="bottom">
+  <c-tooltip tooltip="Upstream IT-Tools on GitHub" position="bottom">
     <c-button
       circle
       variant="text"
@@ -20,7 +20,7 @@ const { isDarkTheme } = toRefs(styleStore);
     </c-button>
   </c-tooltip>
 
-  <c-tooltip :tooltip="$t('home.nav.twitterX')" position="bottom">
+  <c-tooltip tooltip="Upstream IT-Tools on X" position="bottom">
     <c-button
       circle
       variant="text"
