@@ -2,6 +2,7 @@
 import { IconDragDrop, IconHeart } from '@tabler/icons-vue';
 import { computed } from 'vue';
 import Draggable from 'vuedraggable';
+import brand from '../../content/site-brand.json';
 import ColoredCard from '../components/ColoredCard.vue';
 import ToolCard from '../components/ToolCard.vue';
 import { useToolStore } from '@/tools/tools.store';
@@ -27,14 +28,14 @@ function onUpdateFavoriteTools() {
         <ColoredCard v-if="config.showBanner" :title="$t('home.follow.title')" :icon="IconHeart">
           {{ $t('home.follow.p1') }}
           <a
-            href="https://github.com/CorentinTh/it-tools"
+            :href="brand.repository"
             rel="noopener"
             target="_blank"
             :aria-label="$t('home.follow.githubRepository')"
           >GitHub</a>
           {{ $t('home.follow.p2') }}
           <a
-            href="https://x.com/ittoolsdottech"
+            :href="brand.x"
             rel="noopener"
             target="_blank"
             :aria-label="$t('home.follow.twitterXAccount')"

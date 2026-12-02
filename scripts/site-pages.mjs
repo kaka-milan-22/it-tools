@@ -46,6 +46,9 @@ export function sitePages(base, env) {
     for (const [, alias] of (entry.match(/redirectFrom: \[([^\]]+)\]/)?.[1] || '').matchAll(/'\/([\w-]+)'/g)) redirects.push([alias, slug]);
   }
   if (tools.size !== guides.size) throw new Error('Unregistered tool guide');
+  const brand = JSON.parse(read('content/site-brand.json'));
+  const website = origin.origin + base;
+  const maintainer = { '@type': 'Person', '@id': website + 'about#maintainer', name: brand.maintainer, url: website + 'about', sameAs: [brand.x] };
   const info = JSON.parse(read('content/site-pages.json'));
   const link = (label, slug) => tag(label, base + slug);
   const footer = '<nav aria-label="Site information">' + Object.entries(info).map(([slug, [title]]) => link(title, slug)).join(' · ') + '</nav>';
@@ -57,8 +60,9 @@ export function sitePages(base, env) {
     const crumbs = [{ '@type': 'ListItem', position: 1, name: 'IT Tools', item: origin.origin + base }];
     if (slug) crumbs.push({ '@type': 'ListItem', position: 2, name: title, item: url });
     const schema = { '@context': 'https://schema.org', '@graph': [
-      { '@type': kind, name: title, description: desc, url, ...(kind === 'WebApplication' ? { applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', browserRequirements: 'JavaScript' } : {}) },
+      { '@type': kind, name: title, description: desc, url, isPartOf: { '@id': website + '#website' }, ...(kind === 'WebApplication' ? { applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', browserRequirements: 'JavaScript' } : {}) },
       { '@type': 'BreadcrumbList', itemListElement: crumbs },
+      { '@type': 'WebSite', '@id': website + '#website', name: brand.siteName, url: website, publisher: { '@id': maintainer['@id'] }, maintainer },
     ] };
     const fullTitle = slug ? title + ' - IT Tools' : title;
     const attrs = safe ? ` data-reference-path="${base}${slug}" data-beacon="${token}"` : '';
@@ -74,8 +78,8 @@ export function sitePages(base, env) {
     const head = [
       meta('http-equiv', 'Content-Security-Policy', csp), `<title>${escape(fullTitle)}</title>`,
       meta('name', 'description', desc), `<link rel="canonical" href="${escape(url)}">`,
-      ...Object.entries({ title: fullTitle, description: desc, type: 'website', url, image: origin.origin + base + 'social-card.png' }).map(([key, val]) => meta('property', 'og:' + key, val)),
-      ...Object.entries({ card: 'summary_large_image', title: fullTitle, description: desc, image: origin.origin + base + 'social-card.png' }).map(([key, val]) => meta('name', 'twitter:' + key, val)),
+      ...Object.entries({ site_name: brand.siteName, title: fullTitle, description: desc, type: 'website', url, image: origin.origin + base + 'social-card.png' }).map(([key, val]) => meta('property', 'og:' + key, val)),
+      ...Object.entries({ card: 'summary_large_image', site: '@' + new URL(brand.x).pathname.slice(1), title: fullTitle, description: desc, image: origin.origin + base + 'social-card.png' }).map(([key, val]) => meta('name', 'twitter:' + key, val)),
       !slug && env.GOOGLE_SITE_VERIFICATION ? meta('name', 'google-site-verification', env.GOOGLE_SITE_VERIFICATION) : '',
       '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>',
     ].join('\n');
@@ -91,7 +95,14 @@ export function sitePages(base, env) {
   }
   for (const [slug, [title, intro, detail]] of Object.entries(info)) {
     let extra = '';
-    if (slug === 'attribution') extra = [tag('Upstream project', 'https://github.com/CorentinTh/it-tools'), tag('Deployment source', 'https://github.com/kaka-milan-22/it-tools'), link('GNU GPL v3', 'LICENSE.txt')].join(' · ');
+    if (slug === 'about') extra = [tag('tools.kakacn.com', website), tag('KAKA’s fork on GitHub', brand.repository), tag('KAKA on X', brand.x), link('Open source attribution', 'attribution')].join(' · ');
+    if (slug === 'attribution') extra = [
+      tag('Corentin Thomasset on GitHub', 'https://github.com/CorentinTh'),
+      tag('Upstream IT-Tools repository', 'https://github.com/CorentinTh/it-tools'),
+      tag('Upstream IT-Tools on X', 'https://x.com/ittoolsdottech'),
+      tag('Support Corentin on Buy Me a Coffee', 'https://www.buymeacoffee.com/cthmsst'),
+      tag('Deployment source', brand.repository), link('GNU GPL v3', 'LICENSE.txt'),
+    ].join(' · ');
     if (slug === 'contact') {
       const contact = env.SITE_CONTACT_URL && new URL(env.SITE_CONTACT_URL);
       if (contact && !['mailto:', 'https:'].includes(contact.protocol)) throw new Error('Invalid SITE_CONTACT_URL');

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { IconBrandGithub, IconBrandX, IconInfoCircle, IconMoon, IconSun } from '@tabler/icons-vue';
+import brand from '../../content/site-brand.json';
 import { useStyleStore } from '@/stores/style.store';
 
 const styleStore = useStyleStore();
@@ -7,35 +8,36 @@ const { isDarkTheme } = toRefs(styleStore);
 </script>
 
 <template>
-  <c-tooltip tooltip="Upstream IT-Tools on GitHub" position="bottom">
+  <c-tooltip :tooltip="`${brand.maintainer}’s IT-Tools fork on GitHub`" position="bottom">
     <c-button
       circle
       variant="text"
-      href="https://github.com/CorentinTh/it-tools"
+      :href="brand.repository"
       target="_blank"
       rel="noopener noreferrer"
-      :aria-label="$t('home.nav.githubRepository')"
+      :aria-label="`${brand.maintainer} · ${$t('home.nav.githubRepository')}`"
     >
       <n-icon size="25" :component="IconBrandGithub" />
     </c-button>
   </c-tooltip>
 
-  <c-tooltip tooltip="Upstream IT-Tools on X" position="bottom">
+  <c-tooltip :tooltip="`${brand.maintainer} on X`" position="bottom">
     <c-button
       circle
       variant="text"
-      href="https://x.com/ittoolsdottech"
-      rel="noopener"
+      :href="brand.x"
+      rel="noopener noreferrer"
       target="_blank"
-      :aria-label="$t('home.nav.twitterXAccount')"
+      :aria-label="`${brand.maintainer} · ${$t('home.nav.twitterXAccount')}`"
     >
       <n-icon size="25" :component="IconBrandX" />
     </c-button>
   </c-tooltip>
 
   <c-tooltip :tooltip="$t('home.nav.about')" position="bottom">
-    <c-button circle variant="text" to="/about" :aria-label="$t('home.nav.aboutLabel')">
+    <c-button round variant="text" to="/about" :aria-label="`${$t('home.nav.aboutLabel')} · ${brand.maintainer}`">
       <n-icon size="25" :component="IconInfoCircle" />
+      {{ brand.maintainer }}
     </c-button>
   </c-tooltip>
   <c-tooltip :tooltip="isDarkTheme ? $t('home.nav.lightMode') : $t('home.nav.darkMode')" position="bottom">
