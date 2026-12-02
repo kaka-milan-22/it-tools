@@ -8,9 +8,9 @@ importers:
 
   .:
     dependencies:
-      '@it-tools/bip39':
-        specifier: ^0.0.4
-        version: 0.0.4
+      '@scure/bip39':
+        specifier: 1.6.0
+        version: 1.6.0
       '@it-tools/oggen':
         specifier: ^1.3.0
         version: 1.3.0
@@ -1523,9 +1523,6 @@ packages:
       vue-i18n-bridge:
         optional: true
 
-  '@it-tools/bip39@0.0.4':
-    resolution: {integrity: sha512-0PWO7VKi6VALiFcm8z2WgxzSZ5wAko0OctBZ0I5+jjtSIXm3t1d54yrrHfgFOZDTyMpCXi638oLpzqexcfRtbA==}
-
   '@it-tools/oggen@1.3.0':
     resolution: {integrity: sha512-hvPn0mDkbJvA6jDxV3Xw+MIermq+QyrQpUq86KkZXaWLfCIDnLVp3hBmdxpxU4NIckXj5/7eeVg5CvW0kpQBTw==}
 
@@ -1746,6 +1743,16 @@ packages:
 
   '@tabler/icons@3.20.0':
     resolution: {integrity: sha512-nXSeUzsCOxX/Of+kdUVQfxL9bG+ck8XCWNf9dGSpE+nhVexRwk/4HiDQDxFDysfT7vfgSut6GXnrZsU5M5dSlA==}
+
+  '@noble/hashes@1.8.0':
+    resolution: {integrity: sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A==}
+    engines: {node: ^14.21.3 || >=16}
+
+  '@scure/base@1.2.6':
+    resolution: {integrity: sha512-g/nm5FgUa//MCj1gV09zTJTaM6KBAHqLN907YVQqf7zC49+DcO4B1so4ZX07Ef10Twr6nuqYEH9GEggFXA4Fmg==}
+
+  '@scure/bip39@1.6.0':
+    resolution: {integrity: sha512-+lF0BbLiJNwVlev4eKelw1WWLaiKXw7sSl8T6FvBlWkdX+94aGJ4o8XjUdlyhTCjd8c+B3KT3JfS8P0bLRNU6A==}
 
   '@tiptap/core@2.1.12':
     resolution: {integrity: sha512-ZGc3xrBJA9KY8kln5AYTj8y+GDrKxi7u95xIl2eccrqTY5CQeRu6HRNM1yT4mAjuSaG9jmazyjGRlQuhyxCKxQ==}
@@ -4017,9 +4024,6 @@ packages:
     resolution: {integrity: sha512-GfofQY5zDp+cuHc+gsEXKPpNw2KbPddreEo35O6jT6i0RVK6LhsoYBhq5TvK4/n74wnA0QbK8gGd+jUZwTMKJw==}
     engines: {node: '>=10'}
     hasBin: true
-
-  js-sha256@0.9.0:
-    resolution: {integrity: sha512-sga3MHh9sgQN2+pJ9VYZ+1LPwXOxuBJBA5nrR5/ofPfuiJBE2hnjsaN8se8JznOmGLN2p49Pe5U/ttafcs/apA==}
 
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
@@ -7331,11 +7335,6 @@ snapshots:
       - rollup
       - supports-color
 
-  '@it-tools/bip39@0.0.4':
-    dependencies:
-      js-sha256: 0.9.0
-      nanoid: 3.3.6
-
   '@it-tools/oggen@1.3.0': {}
 
   '@jest/schemas@29.6.0':
@@ -7601,6 +7600,15 @@ snapshots:
       vue: 3.3.4
 
   '@tabler/icons@3.20.0': {}
+
+  '@noble/hashes@1.8.0': {}
+
+  '@scure/base@1.2.6': {}
+
+  '@scure/bip39@1.6.0':
+    dependencies:
+      '@noble/hashes': 1.8.0
+      '@scure/base': 1.2.6
 
   '@tiptap/core@2.1.12(@tiptap/pm@2.1.6)':
     dependencies:
@@ -10332,8 +10340,6 @@ snapshots:
       editorconfig: 0.15.3
       glob: 8.1.0
       nopt: 6.0.0
-
-  js-sha256@0.9.0: {}
 
   js-tokens@4.0.0: {}
 
