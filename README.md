@@ -1,189 +1,109 @@
-<picture>
-    <source srcset="./.github/logo-dark.png" media="(prefers-color-scheme: light)">
-    <source srcset="./.github/logo-white.png" media="(prefers-color-scheme: dark)">
-    <img src="./.github/logo-dark.png" alt="logo">
-</picture>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./.github/logo-white.png">
+    <img src="./.github/logo-dark.png" alt="IT Tools" width="260">
+  </picture>
+</h1>
+
+<p align="center">Free, open-source, privacy-first developer tools.</p>
 
 <p align="center">
-Useful tools for developer and people working in IT. <a href="https://tools.kakacn.com">Open IT Tools</a>
+  <img src="./docs/badges.svg" alt="License: GPL-3.0 · Tools: 86 · Hosting: Cloudflare Pages · Privacy: First" width="530">
 </p>
 
-## tools.kakacn.com 部署与运行
+<p align="center">
+  <a href="https://tools.kakacn.com/">Live website</a> ·
+  <a href="https://github.com/kaka-milan-22/it-tools">GitHub</a> ·
+  <a href="https://x.com/kakadevops">X</a>
+</p>
 
-此 fork 的 Production 是 Git-connected Cloudflare Pages 项目 `it-tools`，关联域名为 `tools.kakacn.com` 和 `it-tools-7f1.pages.dev`。Pages Dashboard 管理现有分支、域名和自动部署。下方 upstream 的 Docker、Vercel 和其他自托管示例供参考。
+Format a payload, check a subnet or compare two hashes in your browser. Each tool has its own shareable URL and a worked example. KAKA maintains this fork of IT-Tools for developers who want small, focused utilities they can use immediately or run locally.
 
-完整工具 URL、测试数据、文件清单和剩余风险见[验收记录](docs/verification.md)。
+## Live demo
 
-### Architecture audit
+Try the [JSON formatter](https://tools.kakacn.com/json-prettify) with `{"b":2,"a":1}`, or enter `192.0.2.17/28` in the [IPv4 subnet calculator](https://tools.kakacn.com/ipv4-subnet-calculator) to find the network address `192.0.2.16` and broadcast address `192.0.2.31`.
 
-基线 `d505845` 使用 Vue 3、Vue Router 4 history mode、Vite 4、Naive UI、UnoCSS、Pinia、vue-i18n 和 Vite PWA。原始 HTML 只有空的 app 容器和 upstream canonical。工具组件通过 dynamic import 加载，Title 和 Description 原先由浏览器更新。原始 robots 允许抓取，未提供 sitemap。GitHub Actions 执行 CI、分片 E2E、定时 Docker build 和 tag release。Production Git 部署由 Pages 单独管理。
+## Key features
 
-86 个工具的路由由 Vue Router 和 SSG 共用的 `src/tools/categories.json` 注册。完整 URL 清单在 build 产物 `dist/sitemap.xml`，工具及示例可对照 `content/tool-guides.tsv`。每行的首列加上前缀 `/` 即工具的原始路径。七个旧别名由注册表生成 HTTP 301。主要依赖还包括 CryptoJS、node-forge、bcryptjs、Monaco、highlight.js、mathjs 和 OUI 数据。基线包含可选 Plausible，以及从 unpkg 下载 FIGlet 字体的请求。GitHub、X 和 Buy Me a Coffee 链接指向 upstream；网站所有者的联系地址单独配置。
+| Tools for everyday work | Privacy and availability |
+| --- | --- |
+| **86 developer tools** for inspecting, converting and generating data. | **Browser-side processing** for tasks such as hashing text, formatting JSON and decoding Base64. |
+| **Direct access** to every tool without ads or registration. | **Global CDN** delivery of static pages and assets through Cloudflare Pages. |
+| **Worked examples** and related tools on each tool page. | **Open source** under GNU GPL-3.0, with source and tests available for local use. |
 
-### Build、测试与部署
+## Improvements over upstream
 
-使用 Node 20 与 package.json 锁定的 pnpm 9.11。安装依赖并构建后，在 `dist` 中检查每个工具的 HTML。Vue 在客户端挂载原工具；技术说明、标题、canonical、social metadata、JSON-LD、breadcrumb 和相关链接已在原始响应内。语言选择是同一 URL 下的客户端偏好；索引版使用英文，没有独立翻译 URL，因此没有 hreflang 别名。
+This fork adds the following changes to its upstream baseline.
+
+- **Searchable tool guides.** The build produces 92 indexable HTML pages. Crawlers and readers can access headings, examples and related links before JavaScript runs.
+- **Sensitive-page isolation.** CSP limits script sources. Navigation across the reference-page privacy boundary loads a fresh document so scripts from the previous page cannot follow users into a tool handling secrets.
+- **BIP39 validation.** The mnemonic tool accepts the five standard entropy sizes from 128 to 256 bits and verifies the checksum when decoding a phrase.
+- **Unbiased token generation.** The Token Generator uses Web Crypto’s `getRandomValues()` and rejection sampling for the selected alphabet.
+- **Explicit hash algorithms.** Hash and HMAC distinguish FIPS 202 SHA-3 from legacy Keccak. Existing Keccak digests can still be reproduced.
+- **Editor paste hardening.** A ProseMirror security fix and a browser regression test cover HTML paste, formatting, undo and export. The test checks that pasted event attributes are absent from the editor and its output.
+
+## Tool categories
+
+| Category | Try a tool | Category | Try a tool |
+| --- | --- | --- | --- |
+| Crypto | [Hash text](https://tools.kakacn.com/hash-text) | Network | [MAC address lookup](https://tools.kakacn.com/mac-address-lookup) |
+| Converter | [Base64 strings](https://tools.kakacn.com/base64-string-converter) | Measurement | [Temperature converter](https://tools.kakacn.com/temperature-converter) |
+| Web | [JWT parser](https://tools.kakacn.com/jwt-parser) | Math | [Percentage calculator](https://tools.kakacn.com/percentage-calculator) |
+| Development | [Git cheatsheet](https://tools.kakacn.com/git-memo) | Text | [Text diff](https://tools.kakacn.com/text-diff) |
+| Images and videos | [WiFi QR code](https://tools.kakacn.com/wifi-qrcode-generator) | Data | [IBAN validator](https://tools.kakacn.com/iban-validator-and-parser) |
+
+## Quick start
+
+Use Node.js 20 with Corepack. The repository pins pnpm 9.11.0.
 
 ```sh
+git clone https://github.com/kaka-milan-22/it-tools.git
+cd it-tools
 corepack pnpm install --frozen-lockfile
+corepack pnpm dev
+```
+
+Open the local URL printed by Vite.
+
+## Development
+
+Run the checks for a change from the repository root.
+
+```sh
 corepack pnpm lint
 corepack pnpm typecheck
 corepack pnpm test:unit --run
 corepack pnpm build
-node scripts/validate-site.mjs
+corepack pnpm exec playwright install chromium
+corepack pnpm test:e2e --project=chromium
 ```
 
-现有 Pages pipeline 使用上面的 build，输出目录 `dist`。维持 Dashboard 的 Git 连接、Production branch 和自动部署设置。这里的 `_redirects` 仅包含历史路径跳转；Pages 的 clean URL 解析负责寻找同名 HTML，根目录的 `404.html` 负责未知路径。所有页面使用同一主域的 canonical。Commit 到已连接 Production branch 会触发真实发布，发布前应使用既有 Preview 流程验收。部署本 fork 时请向用户提供这一版本的完整对应源码，并保留 GPL 和各依赖 notices。[Cloudflare Pages 路由](https://developers.cloudflare.com/pages/configuration/serving-pages/)
+To contribute a tool, run `corepack pnpm run script:create:tool my-tool-name`, register it in the [category registry](src/tools/categories.json) and add a worked example to the [tool guides](content/tool-guides.tsv). Include a test for the behavior you changed and open a pull request against this fork.
 
-在仓库根目录运行 `wrangler pages dev --cwd cloudflare/pages --port 8788`，使用专属 Pages preview 配置。此配置放在子目录，Production 继续使用 Dashboard 的 Git build 设置。单独的 `wrangler.workers.toml` 可通过 `wrangler dev --local --config wrangler.workers.toml --port 8789` 验证等价的 Workers Static Assets 行为。此配置只指定 assets directory、clean URLs 和 404，不含 Worker entry、数据库或付费服务。当前 Pages 发布流程无需调用 Workers deploy。[Workers SSG](https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/) · [Static Assets 计费](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/)
+## Deployment
 
-用 `TEST_ORIGIN=http://127.0.0.1:8788 node scripts/check-browser.mjs` 检查 86 个移动端页面、典型计算、Base64 文件路径和跨 Document 隔离。默认使用本机 Chrome。用 `BASE_URL=http://127.0.0.1:8788 NO_WEB_SERVER=true corepack pnpm exec playwright test --project=chromium` 运行 upstream Chromium E2E。上线后还要从无登录态网络访问首页、工具、sitemap、robots 和不存在的 URL，并在 Search Console 检查真实索引与 Core Web Vitals。
+`corepack pnpm build` writes a static site to `dist/`. The live site uses Cloudflare Pages’ Git integration to deploy `main`. For a local Pages preview, build settings or a post-deploy check, see the [deployment guide](docs/deployment.md).
 
-### Build environment
+## Security and privacy
 
-变量通过 Pages build environment 或执行 build 的进程环境传入。修改后重新 build。仅配置应用公开标识符。Cloudflare API Token、Google 账户凭据和其他服务端 Secret 不属于本项目的前端配置。
+The current production deployment runs without client-side analytics. Cloudflare serves the HTTP requests. Some tools keep drafts in browser storage, so clear site data after working on a shared device. Use public test vectors when reporting cryptography issues and remove secrets from bug reports. [Privacy policy](https://tools.kakacn.com/privacy)
 
-| 变量 | 行为 |
-| --- | --- |
-| `SITE_ORIGIN` | Canonical HTTPS origin，默认 `https://tools.kakacn.com` |
-| `SITE_CONTACT_URL` | 经运营者确认的 HTTPS 联系页或 mailto 地址；空值会在 Contact 页明确说明 |
-| `GOOGLE_SITE_VERIFICATION` | Search Console 提供的 meta content，仅写入首页 |
-| `CLOUDFLARE_ANALYTICS_TOKEN` | Web Analytics 的公开 site token；空值关闭 |
+Automated tests cover cryptographic vectors, editor paste handling, page isolation and browser requests. Dependency advisories remain under review for browser reachability and build-time exposure.
 
-### Google Search Console
+## Documentation
 
-先检查匿名 GET 能取得 IT-Tools 首页。若仍重定向到 Cloudflare Access，需由运营者决定并配置公开页面的访问策略。然后在 Search Console 添加 `https://tools.kakacn.com/` URL-prefix property，选择 HTML tag，将真实 content 填入 `GOOGLE_SITE_VERIFICATION`。部署后查看原始 HTML，点击 Verify，并在 Sitemaps 提交 `https://tools.kakacn.com/sitemap.xml`。Domain property 使用 DNS TXT 验证。保留验证记录。用 URL Inspection 的 live test 检查 JSON Formatter 和另一个工具的 canonical、状态码和页面内容。[Google 验证文档](https://support.google.com/webmasters/answer/9008080)
+- [Architecture](docs/architecture.md) — follow a tool from its registry entry to a static page and an interactive Vue component.
+- [Deployment](docs/deployment.md) — build locally, preview Pages routing and verify a deployed site.
+- [Verification record](docs/verification.md) — historical measurements and the original acceptance checklist (Chinese).
 
-### Cloudflare Web Analytics
+## Maintainer
 
-在 Web Analytics 添加主域，选择手动 JS Snippet installation，从 Manage site 复制 beacon 的 site token，填入 `CLOUDFLARE_ANALYTICS_TOKEN`。关闭 zone 自动 beacon 注入及会在全站加载第三方脚本的其他规则。清洁浏览器会话访问 Git cheatsheet 或 Regex cheatsheet，检查 Network 中出现 beacon；从该页进入 JWT 或 Password 工具后再次检查。集成只使用 page beacon，不注册工具输入、剪贴板或表单事件。带 query、fragment 或已有受保护本地草稿的会话跳过采集。Web Analytics 使用无 Cookie 的流量统计。[Cloudflare 设置步骤](https://developers.cloudflare.com/web-analytics/get-started/) · [Cloudflare 隐私说明](https://developers.cloudflare.com/web-analytics/about/)
+**KAKA** independently maintains this fork and operates [tools.kakacn.com](https://tools.kakacn.com/). Find KAKA on [X](https://x.com/kakadevops).
 
-### 运维边界
+## Upstream attribution
 
-本站保留原项目的 GitHub Fork 和 GPL-3.0 attribution。同步前在独立分支审查 upstream 单个 commit 的依赖、测试和影响范围，优先选择 security patch、bug fix 或明确需要的工具，并回归本站 SSG、路由、安全策略和 Pages 配置。
-
-Web Analytics 只代表允许统计的参考页流量，站点整体 Organic Traffic 以 Search Console 为准。部分原工具会把 JSON、YAML、HTML 或网络数据存入 browser storage；共用设备应清理站点数据。访问日志、Cloudflare Access 和 CDN 规则由运营者控制。不要为公开站点启用记录完整 URL query、请求体或 DOM 的额外采集。源码中的 Contact 缺省值没有代填运营者身份。Lighthouse 是单机实验室测量；Production p75 INP、LCP 和 CLS 需要上线后的 field data。[Core Web Vitals](https://web.dev/articles/vitals)
-
-## Upstream functionalities and roadmap
-
-Please check the [issues](https://github.com/CorentinTh/it-tools/issues) to see if some feature listed to be implemented.
-
-You have an idea of a tool? Submit a [feature request](https://github.com/CorentinTh/it-tools/issues/new/choose)!
-
-## Upstream self-host examples
-
-Self host solutions for your homelab
-
-**From docker hub:**
-
-```sh
-docker run -d --name it-tools --restart unless-stopped -p 8080:80 corentinth/it-tools:latest
-```
-
-**From github packages:**
-
-```sh
-docker run -d --name it-tools --restart unless-stopped -p 8080:80 ghcr.io/corentinth/it-tools:latest
-```
-
-**Other solutions:**
-
-- [Cloudron](https://www.cloudron.io/store/tech.ittools.cloudron.html)
-- [Tipi](https://www.runtipi.io/docs/apps-available)
-- [Unraid](https://unraid.net/community/apps?q=it-tools)
-
-## Contribute
-
-### Recommended IDE Setup
-
-[VSCode](https://code.visualstudio.com/) with the following extensions:
-
-- [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur)
-- [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin).
-- [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
-- [i18n Ally](https://marketplace.visualstudio.com/items?itemName=lokalise.i18n-ally)
-
-with the following settings:
-
-```json
-{
-  "editor.formatOnSave": false,
-  "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": true
-  },
-  "i18n-ally.localesPaths": ["locales", "src/tools/*/locales"],
-  "i18n-ally.keystyle": "nested"
-}
-```
-
-### Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin) to make the TypeScript language service aware of `.vue` types.
-
-If the standalone TypeScript plugin doesn't feel fast enough to you, Volar has also implemented a [Take Over Mode](https://github.com/johnsoncodehk/volar/discussions/471#discussioncomment-1361669) that is more performant. You can enable it by the following steps:
-
-1. Disable the built-in TypeScript Extension
-   1. Run `Extensions: Show Built-in Extensions` from VSCode's command palette
-   2. Find `TypeScript and JavaScript Language Features`, right click and select `Disable (Workspace)`
-2. Reload the VSCode window by running `Developer: Reload Window` from the command palette.
-
-### Project Setup
-
-```sh
-pnpm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-pnpm dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-pnpm build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-pnpm test
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-pnpm lint
-```
-
-### Create a new tool
-
-To create a new tool, there is a script that generate the boilerplate of the new tool, simply run:
-
-```sh
-pnpm run script:create:tool my-tool-name
-```
-
-The scaffold creates the files in `src/tools`. Register the directory in `src/tools/categories.json`, implement the tool and add its worked example to `content/tool-guides.tsv`.
-
-## Contributors
-
-Big thanks to all the people who have already contributed!
-
-[![contributors](https://contrib.rocks/image?repo=corentinth/it-tools&refresh=1)](https://github.com/corentinth/it-tools/graphs/contributors)
-
-## Credits
-
-Coded with ❤️ by [Corentin Thomasset](https://corentin.tech?utm_source=it-tools&utm_medium=readme).
-
-This project is continuously deployed using [vercel.com](https://vercel.com).
-
-Contributor graph is generated using [contrib.rocks](https://contrib.rocks/preview?repo=corentinth/it-tools).
-
-<a href="https://www.producthunt.com/posts/it-tools?utm_source=badge-featured&utm_medium=badge&utm_souce=badge-it&#0045;tools" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=345793&theme=light" alt="IT&#0032;Tools - Collection&#0032;of&#0032;handy&#0032;online&#0032;tools&#0032;for&#0032;devs&#0044;&#0032;with&#0032;great&#0032;UX | Product Hunt" style="width: 250px; height: 54px;" width="250" height="54" /></a>
-<a href="https://www.producthunt.com/posts/it-tools?utm_source=badge-top-post-badge&utm_medium=badge&utm_souce=badge-it&#0045;tools" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/top-post-badge.svg?post_id=345793&theme=light&period=daily" alt="IT&#0032;Tools - Collection&#0032;of&#0032;handy&#0032;online&#0032;tools&#0032;for&#0032;devs&#0044;&#0032;with&#0032;great&#0032;UX | Product Hunt" style="width: 250px; height: 54px;" width="250" height="54" /></a>
+IT-Tools was created by **Corentin Thomasset** and developed with the upstream community. See the [original repository](https://github.com/CorentinTh/it-tools), [upstream contributors](https://github.com/CorentinTh/it-tools/graphs/contributors) and [attribution page](https://tools.kakacn.com/attribution) for credits and original author links.
 
 ## License
 
-This project is under the [GNU GPLv3](LICENSE).
+IT Tools is distributed under the [GNU General Public License v3.0](LICENSE). Preserve the license and copyright notices when redistributing the project.

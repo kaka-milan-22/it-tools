@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="530" height="28" viewBox="0 0 530 28">
+  <title>GPL-3.0 · 86 tools · Cloudflare Pages · Privacy first</title>
+  <g fill="#37404a">
+    <rect width="132" height="28" rx="5"/>
+    <rect x="140" width="84" height="28" rx="5"/>
+    <rect x="232" width="182" height="28" rx="5"/>
+    <rect x="422" width="108" height="28" rx="5"/>
+  </g>
+  <g fill="#285e54">
+    <path d="M62 0h65q5 0 5 5v18q0 5-5 5H62z"/>
+    <path d="M188 0h31q5 0 5 5v18q0 5-5 5h-31z"/>
+    <path d="M294 0h115q5 0 5 5v18q0 5-5 5H294z"/>
+    <path d="M485 0h40q5 0 5 5v18q0 5-5 5h-40z"/>
+  </g>
+  <g fill="#f0efeb" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">
+    <text x="31" y="19">License</text><text x="97" y="19">GPL-3.0</text>
+    <text x="164" y="19">Tools</text><text x="206" y="19">86</text>
+    <text x="263" y="19">Hosting</text><text x="354" y="19">Cloudflare Pages</text>
+    <text x="454" y="19">Privacy</text><text x="507" y="19">First</text>
+  </g>
+</svg>
