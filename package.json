@@ -65,7 +65,7 @@
     "dompurify": "^3.5.1",
     "email-normalizer": "^1.0.0",
     "emojilib": "^3.0.10",
-    "figlet": "^1.7.0",
+    "figlet": "^1.11.3",
     "figue": "^1.2.0",
     "fuse.js": "^6.6.2",
     "highlight.js": "^11.7.0",
@@ -76,7 +76,7 @@
     "jwt-decode": "^3.1.2",
     "libphonenumber-js": "^1.10.28",
     "lodash": "^4.17.21",
-    "markdown-it": "^14.0.0",
+    "markdown-it": "^14.3.3",
     "marked": "^10.0.0",
     "mathjs": "^11.9.1",
     "mime-types": "^2.1.35",
@@ -104,7 +104,7 @@
     "vuedraggable": "^4.1.0",
     "xml-formatter": "^3.3.2",
     "xml-js": "^1.6.11",
-    "yaml": "^2.2.1"
+    "yaml": "^2.8.3"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^0.41.0",
