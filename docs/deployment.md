@@ -45,3 +45,9 @@ For Search Console, verify the URL-prefix property using the homepage tag or the
 Review a Pages preview before merging. A push to the connected production branch triggers automatic deployment. Match the successful Pages deployment to the Git commit, then run the HTTP validator with `TEST_ORIGIN=https://tools.kakacn.com` against the matching local build. It checks indexable routes, historical redirects, discovery files and missing pages. Pages clean URLs resolve tool HTML and the top-level `404.html` handles unknown paths.
 
 Keep a known-good deployment ID and Git commit together for rollback. If reverting a production deployment, reconcile the connected branch before the next automatic build. When distributing a modified build, retain copyright notices and provide the corresponding source under the project license.
+
+## Fork version numbers
+
+Release versions use the UTC+8 release date in `YYYY.M.D` format, without leading zeros. The first version for December 3, 2026 is `2026.12.3`. Additional releases that day use `2026.12.3-r.2`, `2026.12.3-r.3` and so on. These suffixes are valid SemVer and Docker tag syntax. SemVer sorts a suffixed revision below the bare date, so use Git history for chronological release order.
+
+Fetch the fork's tags before running `corepack pnpm release --dry-run`. The script checks the package version and local tags before proposing a version. The interactive release command creates a local version commit and tag. Pushing a matching `v*.*.*` tag triggers the inherited release workflow, which targets upstream container names. A normal Pages deployment needs only a branch push. Workbox revisions and hashed assets determine PWA cache updates independently of the package version.

@@ -1,3 +1,5 @@
+<p align="center"><a href="README.md" lang="en">English</a> | <a href="README.zh-CN.md" lang="zh-CN">简体中文</a></p>
+
 <h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./.github/logo-white.png">
@@ -79,6 +81,8 @@ corepack pnpm test:e2e --project=chromium
 ```
 
 To contribute a tool, run `corepack pnpm run script:create:tool my-tool-name`, register it in the [category registry](src/tools/categories.json) and add a worked example to the [tool guides](content/tool-guides.tsv). Include a test for the behavior you changed and open a pull request against this fork.
+
+Submit ordinary bugs and feature suggestions through [Issues](https://github.com/kaka-milan-22/it-tools/issues/new/choose). For suspected vulnerabilities, use [GitHub Private Vulnerability Reporting](https://github.com/kaka-milan-22/it-tools/security/advisories/new). Never post real passwords, private keys, mnemonic phrases or tokens in public issues.
 
 ## Deployment
 

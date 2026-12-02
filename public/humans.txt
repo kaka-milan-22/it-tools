@@ -1,4 +1,9 @@
 /* TEAM */
-Developer: Corentin Thomasset
+Maintainer: KAKA
+Site: https://tools.kakacn.com
+X: https://x.com/kakadevops
+
+/* UPSTREAM */
+Original developer: Corentin Thomasset
 Site: https://github.com/CorentinTh
 Twitter: @cthmsst

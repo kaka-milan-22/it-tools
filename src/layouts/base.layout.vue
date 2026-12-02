@@ -64,8 +64,8 @@ const tools = computed<ToolCategory[]>(() => [
           <div>
             IT-Tools
 
-            <c-link target="_blank" rel="noopener" href="https://github.com/CorentinTh/it-tools/releases">
-              Upstream v{{ version }}
+            <c-link target="_blank" rel="noopener" href="https://github.com/kaka-milan-22/it-tools">
+              v{{ version }}
             </c-link>
 
             <template v-if="commitSha && commitSha.length > 0">

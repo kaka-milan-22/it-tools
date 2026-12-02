@@ -1,48 +1,30 @@
-name: 🐞 Bug Report
-description: File a bug report.
-labels: ['bug', 'triage']
-assignees:
-  - CorentinTh
+name: Bug Report
+description: Report unexpected behavior in IT Tools.
+labels: ['bug']
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to fill out this bug report!
-
-  - type: textarea
-    id: bug-description
+        This issue is public. Never include real passwords, private keys, mnemonic phrases or tokens, including in URLs, logs and screenshots. Use synthetic examples.
+        For a suspected security vulnerability, [send a private vulnerability report](https://github.com/kaka-milan-22/it-tools/security/advisories/new).
+  - type: input
+    id: tool
     attributes:
-      label: Describe the bug
-      description: A clear and concise description of what the bug is. If you intend to submit a PR for this issue, tell us in the description. Thanks!
-      placeholder: Bug description
+      label: Affected tool or page
+      placeholder: JSON formatter
     validations:
       required: true
-
   - type: textarea
-    id: what-happened
+    id: reproduction
     attributes:
-      label: What happened?
-      description: Also tell us, what did you expect to happen? If you have a screenshot, you can paste it here.
-      placeholder: Tell us what you see!
-      value: 'A bug happened!'
+      label: Steps to reproduce, expected result and actual result
+      description: Include a small, synthetic input if it helps reproduce the issue.
     validations:
       required: true
-
-  - type: textarea
-    id: version
+  - type: input
+    id: environment
     attributes:
-      label: System information
-      description: What is you environment? You can use the `npx envinfo --system --browsers` command to get this information.
-    validations:
-      required: true
-
-  - type: dropdown
-    id: app-type
-    attributes:
-      label: Where did you encounter the bug?
-      options:
-        - Public app (it-tools.tech)
-        - A self hosted
-        - Other (installations, docker, etc.)
+      label: Environment
+      description: Include the browser, OS and whether you used tools.kakacn.com or a self-hosted version.
     validations:
       required: true

@@ -6,7 +6,7 @@ async function addToChangelog({ changelog, version, changelogPath = './CHANGELOG
   const changelogContent = await readFile(changelogPath, 'utf-8');
   const versionTitle = `## Version ${version}`;
 
-  if (changelogContent.includes(versionTitle)) {
+  if (changelogContent.split(/\r?\n/).includes(versionTitle)) {
     throw new Error(`Version ${version} already exists in the changelog`);
   }
 
