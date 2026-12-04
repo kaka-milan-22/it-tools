@@ -7,10 +7,13 @@ import type { Tool } from '@/tools/tools.types';
 
 const route = useRoute();
 
-const { t } = useI18n();
+const { t, te } = useI18n();
 
 const i18nKey = computed<string>(() => route.path.trim().replace('/', ''));
-const toolTitle = computed<string>(() => t(`tools.${i18nKey.value}.title`, String(route.meta.name)));
+const toolTitle = computed(() => {
+  const searchTitle = `tools.${i18nKey.value}.searchTitle`;
+  return te(searchTitle) ? t(searchTitle) : t(`tools.${i18nKey.value}.title`, String(route.meta.name));
+});
 const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.description`, String(route.meta.description)));
 </script>
 

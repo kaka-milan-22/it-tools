@@ -6,7 +6,7 @@ test.describe('Tool - Token generator', () => {
   });
 
   test('Has title', async ({ page }) => {
-    await expect(page).toHaveTitle('Token generator - IT Tools');
+    await expect(page).toHaveTitle('Random token generator | IT Tools · KAKA');
   });
 
   test('New token on refresh', async ({ page }) => {

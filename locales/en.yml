@@ -58,6 +58,38 @@ toolCard:
 search:
   label: Search
 tools:
+  ascii-text-drawer:
+    title: ASCII Art Text Generator
+    searchTitle: "FIGlet ASCII art text generator"
+    description: Turn text into a terminal banner, choose a FIGlet font and adjust the output width before copying the result.
+  regex-memo:
+    title: Regex cheatsheet
+    searchTitle: "JavaScript regular expression cheat sheet"
+    description: Look up regex character classes, quantifiers and anchors when writing a JavaScript pattern.
+  regex-tester:
+    title: Regex Tester
+    searchTitle: "JavaScript regex tester with capture groups"
+    description: Try a JavaScript regular expression against sample text, toggle flags and inspect match positions and capture groups.
+  email-normalizer:
+    title: Email normalizer
+    searchTitle: "Email address normalizer"
+    description: Normalize sample email addresses using provider-specific rules before comparing entries in a contact list.
+  safelink-decoder:
+    title: Outlook Safelink decoder
+    searchTitle: "Microsoft Outlook Safe Links decoder"
+    description: Extract the original destination URL from a Microsoft Safe Links wrapper for inspection before opening the link.
+  markdown-to-html:
+    title: Markdown to HTML
+    searchTitle: "Markdown to HTML converter"
+    description: Render Markdown headings, links and lists, copy the generated HTML or print the rendered document to PDF.
+  json-to-xml:
+    title: JSON to XML
+    searchTitle: "JSON to XML converter"
+    description: Turn a JSON object into XML markup and inspect the element structure before using it in a document or API fixture.
+  xml-to-json:
+    title: XML to JSON
+    searchTitle: "XML to JSON converter"
+    description: Convert XML elements into JSON and inspect how attributes and repeated children appear in the result.
   categories:
     favorite-tools: 'Your favorite tools'
     crypto: Crypto
@@ -73,15 +105,18 @@ tools:
 
   password-strength-analyser:
     title: Password strength analyser
-    description: Discover the strength of your password with this client-side-only password strength analyser and crack time estimation tool.
+    searchTitle: "Password strength and crack time estimator"
+    description: Compare sample passwords by length and character set. Inspect the estimated time to guess each one under the calculator’s assumptions.
 
   chronometer:
     title: Chronometer
-    description: Monitor the duration of a thing. Basically a chronometer with simple chronometer features.
+    searchTitle: "Online stopwatch"
+    description: Start, stop and reset a stopwatch in your browser to time a task or compare repeated runs.
 
   token-generator:
     title: Token generator
-    description: Generate random string with the chars you want, uppercase or lowercase letters, numbers and/or symbols.
+    searchTitle: "Random token generator"
+    description: Choose a length and combine letters, digits and symbols to generate a random string for a test account or API fixture.
 
     uppercase: Uppercase (ABC...)
     lowercase: Lowercase (abc...)
@@ -95,300 +130,372 @@ tools:
       refresh: Refresh
   percentage-calculator:
     title: Percentage calculator
-    description: Easily calculate percentages from a value to another value, or from a percentage to a value.
+    searchTitle: "Percentage and percentage change calculator"
+    description: Find a percentage of a value, compare two values or calculate the relative increase or decrease from a starting amount.
 
   svg-placeholder-generator:
     title: SVG placeholder generator
-    description: Generate svg images to use as a placeholder in your applications.
+    searchTitle: "SVG placeholder image generator"
+    description: Set the dimensions, colors and label for a mock image, then copy the SVG markup or its Base64 representation.
 
   json-to-csv:
     title: JSON to CSV
-    description: Convert JSON to CSV with automatic header detection.
+    searchTitle: "JSON array to CSV converter"
+    description: Turn an array of JSON records into CSV with automatic header detection for a spreadsheet or data import.
 
   camera-recorder:
     title: Camera recorder
-    description: Take a picture or record a video from your webcam or camera.
+    searchTitle: "Webcam recorder and snapshot tool"
+    description: Use your browser camera to capture a still image or record a video clip and preview the result.
 
   keycode-info:
     title: Keycode info
-    description: Find the javascript keycode, code, location and modifiers of any pressed key.
+    searchTitle: "JavaScript keyboard event inspector"
+    description: Press a key to inspect its key, code, location and active modifiers while debugging a browser keyboard shortcut.
 
   emoji-picker:
     title: Emoji picker
-    description: Copy and paste emojis easily and get the unicode and code points value of each emoji.
+    searchTitle: "Emoji picker with Unicode code points"
+    description: Find and copy an emoji and inspect its Unicode code points when diagnosing differences in rendering.
 
   color-converter:
     title: Color converter
-    description: Convert color between the different formats (hex, rgb, hsl and css name)
+    searchTitle: "HEX, RGB and HSL color converter"
+    description: Compare the HEX, RGB and HSL values of the same color before copying it into a stylesheet.
 
   bcrypt:
     title: Bcrypt
-    description: Hash and compare text string using bcrypt. Bcrypt is a password-hashing function based on the Blowfish cipher.
+    searchTitle: "bcrypt hash generator and verifier"
+    description: Hash a sample password with a chosen cost factor, or compare a password with an existing bcrypt hash.
 
   crontab-generator:
     title: Crontab generator
-    description: Validate and generate crontab and get the human-readable description of the cron schedule.
+    searchTitle: "Cron expression parser and schedule explainer"
+    description: Translate a cron expression into plain English. Adjust weekday numbering and time display to check a scheduled job.
 
   http-status-codes:
     title: HTTP status codes
-    description: The list of all HTTP status codes, their name, and their meaning.
+    searchTitle: "HTTP status code reference"
+    description: Look up HTTP response codes by class and read their meanings when investigating redirects, caching or server errors.
 
   sql-prettify:
     title: SQL prettify and format
-    description: Format and prettify your SQL queries online (it supports various SQL dialects).
+    searchTitle: "SQL formatter for PostgreSQL, MySQL and more"
+    description: Choose a SQL dialect and reformat a query to make joins, predicates and nested statements easier to review.
 
   benchmark-builder:
     title: Benchmark builder
-    description: Easily compare execution time of tasks with this very simple online benchmark builder.
+    searchTitle: "Benchmark results comparison calculator"
+    description: Enter repeated measurements for named suites and compare their execution times using the same unit.
 
   git-memo:
     title: Git cheatsheet
-    description: Git is a decentralized version management software. With this cheatsheet, you will have quick access to the most common git commands.
+    searchTitle: "Git command cheat sheet"
+    description: Look up Git commands for everyday repository tasks, from checking working tree changes to reviewing branch history.
 
   slugify-string:
     title: Slugify string
-    description: Make a string url, filename and id safe.
+    searchTitle: "URL slug generator from text"
+    description: Convert an article title or label into a URL-friendly slug for a page path, filename or identifier.
 
   encryption:
     title: Encrypt / decrypt text
-    description: Encrypt clear text and decrypt ciphertext using crypto algorithms like AES, TripleDES, Rabbit or RC4.
+    searchTitle: "Text encryption and decryption"
+    description: Encrypt a message with a passphrase or decrypt a compatible ciphertext. Choose AES, TripleDES, Rabbit or RC4 for the round trip.
 
   random-port-generator:
     title: Random port generator
-    description: Generate random port numbers outside of the range of "known" ports (0-1023).
+    searchTitle: "Random port number generator"
+    description: Generate a candidate port above the well-known range for a development service. Check availability on the host before use.
 
   yaml-prettify:
     title: YAML prettify and format
-    description: Prettify your YAML string into a friendly, human-readable format.
+    searchTitle: "YAML formatter with key sorting"
+    description: Format YAML mappings and lists with adjustable indentation and optional key sorting for easier configuration reviews.
 
   eta-calculator:
     title: ETA calculator
-    description: An ETA (Estimated Time of Arrival) calculator to determine the approximate end time of a task, for example, the end time and duration of a file download.
+    searchTitle: "Task duration and finish time calculator"
+    description: Enter a workload, start time and processing rate to estimate the total duration and expected finish time.
 
   roman-numeral-converter:
     title: Roman numeral converter
-    description: Convert Roman numerals to numbers and convert numbers to Roman numerals.
+    searchTitle: "Roman numeral and decimal converter"
+    description: Turn a number into Roman numerals or decode a numeral such as XLII back to 42.
 
   hmac-generator:
     title: Hmac generator
-    description: Computes a hash-based message authentication code (HMAC) using a secret key and your favorite hashing function.
+    searchTitle: "HMAC generator for text messages"
+    description: Compute a message authentication code from a message, shared key and hash algorithm to check a signing implementation.
 
   bip39-generator:
     title: BIP39 passphrase generator
-    description: Generate a BIP39 passphrase from an existing or random mnemonic, or get the mnemonic from the passphrase.
+    searchTitle: "BIP39 mnemonic and entropy converter"
+    description: Convert hexadecimal entropy to a mnemonic, decode test words back to entropy and check the checksum against the selected word list.
 
   base64-file-converter:
     title: Base64 file converter
-    description: Convert a string, file, or image into its base64 representation.
+    searchTitle: "File to Base64 and Base64 to file converter"
+    description: Encode a file as a data URL, or paste Base64 to preview and download the decoded file with a chosen filename.
 
   list-converter:
     title: List converter
-    description: This tool can process column-based data and apply various changes (transpose, add prefix and suffix, reverse list, sort list, lowercase values, truncate values) to each row.
+    searchTitle: "List formatter and duplicate remover"
+    description: Paste rows of text, remove duplicates, sort values and choose a separator or a prefix and suffix for each item.
 
   base64-string-converter:
     title: Base64 string encoder/decoder
-    description: Simply encode and decode strings into their base64 representation.
+    searchTitle: "Base64 text encoder and decoder"
+    description: Encode text as Base64 or decode a string back to text. Switch to the URL-safe alphabet for values embedded in URLs.
 
   toml-to-yaml:
     title: TOML to YAML
-    description: Parse and convert TOML to YAML.
+    searchTitle: "TOML to YAML converter"
+    description: Convert TOML tables into indented YAML mappings and compare nested keys before changing a configuration format.
 
   math-evaluator:
     title: Math evaluator
-    description: A calculator for evaluating mathematical expressions. You can use functions like sqrt, cos, sin, abs, etc.
+    searchTitle: "Math expression calculator"
+    description: Evaluate arithmetic expressions with parentheses, powers and functions such as sqrt, sin and cos.
 
   json-to-yaml-converter:
     title: JSON to YAML converter
-    description: Simply convert JSON to YAML with this online live converter.
+    description: Turn a JSON object or array into YAML for a configuration file. Inspect how nested keys, booleans and lists are written.
 
   url-parser:
     title: URL parser
-    description: Parse a URL into its separate constituent parts (protocol, origin, params, port, username-password, ...)
+    searchTitle: "URL parser for domains, paths and query parameters"
+    description: Split a URL into its protocol, hostname, port, path and query parameters to inspect a link or debug a request.
 
   iban-validator-and-parser:
     title: IBAN validator and parser
-    description: Validate and parse IBAN numbers. Check if an IBAN is valid and get the country, BBAN, if it is a QR-IBAN and the IBAN friendly format.
+    searchTitle: "IBAN checksum validator and parser"
+    description: Check an IBAN checksum, inspect the country and BBAN, and copy the account identifier in readable groups.
 
   user-agent-parser:
     title: User-agent parser
-    description: Detect and parse Browser, Engine, OS, CPU, and Device type/model from an user-agent string.
+    searchTitle: "User-Agent parser for browser and OS details"
+    description: Paste a User-Agent string to identify the browser, engine, operating system and device details reported by the client.
 
   numeronym-generator:
     title: Numeronym generator
-    description: A numeronym is a word where a number is used to form an abbreviation. For example, "i18n" is a numeronym of "internationalization" where 18 stands for the number of letters between the first i and the last n in the word.
+    searchTitle: "Numeronym generator for abbreviations like i18n"
+    description: Convert a word to its first letter, omitted-letter count and final letter. Try internationalization to get i18n.
 
   case-converter:
     title: Case converter
-    description: Transform the case of a string and choose between different formats
+    searchTitle: "Text case converter for variable names"
+    description: Turn a phrase into camelCase, snake_case or kebab-case for variable names, configuration keys and CSS classes.
 
   html-entities:
     title: Escape HTML entities
-    description: Escape or unescape HTML entities (replace characters like <,>, &, " and \' with their HTML version)
+    searchTitle: "HTML entity encoder and decoder"
+    description: Escape characters such as ampersands and angle brackets for HTML text, or turn character references back into readable text.
 
   json-prettify:
     title: JSON prettify and format
-    description: Prettify your JSON string into a friendly, human-readable format.
+    searchTitle: "JSON and JSON5 formatter with key sorting"
+    description: Format compact JSON or JSON5 with adjustable indentation. Sort nested object keys to make API fixtures easier to compare.
 
   docker-run-to-docker-compose-converter:
     title: Docker run to Docker compose converter
-    description: Transforms "docker run" commands into docker-compose files!
+    searchTitle: "Docker run to Compose YAML converter"
+    description: Paste a docker run command to translate its options into a Compose service. Review port mappings and mounts before starting it.
 
   mac-address-lookup:
     title: MAC address lookup
-    description: Find the vendor and manufacturer of a device by its MAC address.
+    searchTitle: "MAC address vendor lookup"
+    description: Look up the organization associated with a MAC address prefix using the vendor data bundled with the tool.
 
   mime-types:
     title: MIME types
-    description: Convert MIME types to file extensions and vice-versa.
+    searchTitle: "MIME type and file extension lookup"
+    description: Look up a media type from a filename extension or find extensions for a Content-Type such as image/png.
 
   toml-to-json:
     title: TOML to JSON
-    description: Parse and convert TOML to JSON.
+    searchTitle: "TOML to JSON converter"
+    description: Convert TOML tables and settings into JSON objects to inspect the structure an application will receive.
 
   lorem-ipsum-generator:
     title: Lorem ipsum generator
-    description: Lorem ipsum is a placeholder text commonly used to demonstrate the visual form of a document or a typeface without relying on meaningful content
+    searchTitle: "Lorem ipsum placeholder text generator"
+    description: Generate sample paragraphs for a layout and check how the text wraps before the final copy is ready.
 
   qrcode-generator:
     title: QR Code generator
-    description: Generate and download a QR code for a URL (or just plain text), and customize the background and foreground colors.
+    searchTitle: "QR code generator for URLs and text"
+    description: Turn a link or a text message into a downloadable QR code and customize its foreground and background colors.
 
   wifi-qrcode-generator:
     title: WiFi QR Code generator
-    description: Generate and download QR codes for quick connections to WiFi networks.
+    searchTitle: "Wi-Fi QR code generator"
+    description: Enter an SSID, security type and password to generate a scannable code for joining a Wi-Fi network.
 
   xml-formatter:
     title: XML formatter
-    description: Prettify your XML string into a friendly, human-readable format.
+    searchTitle: "XML formatter and indenter"
+    description: Format compact XML and adjust indentation to inspect child elements and nested document structure.
 
   temperature-converter:
     title: Temperature converter
-    description: Degrees temperature conversions for Kelvin, Celsius, Fahrenheit, Rankine, Delisle, Newton, Réaumur, and Rømer.
+    searchTitle: "Temperature converter for Celsius, Fahrenheit and Kelvin"
+    description: Convert absolute temperatures across eight scales, including Celsius, Fahrenheit, Kelvin and Rankine.
 
   chmod-calculator:
     title: Chmod calculator
-    description: Compute your chmod permissions and commands with this online chmod calculator.
+    searchTitle: "chmod permissions calculator"
+    description: Select read, write and execute permissions for owner, group and others to calculate the octal mode and corresponding chmod command.
 
   rsa-key-pair-generator:
     title: RSA key pair generator
-    description: Generate a new random RSA private and public pem certificate key pair.
+    searchTitle: "RSA key pair generator for PEM files"
+    description: Generate an RSA key pair at a selected key size and copy the public and private PEM blocks separately.
 
   html-wysiwyg-editor:
     title: HTML WYSIWYG editor
-    description: Online, feature-rich WYSIWYG HTML editor which generates the source code of the content immediately.
+    searchTitle: "Visual HTML editor with source view"
+    description: Edit formatted text and inspect the resulting HTML, or change the source to see how the document renders.
 
   yaml-to-toml:
     title: YAML to TOML
-    description: Parse and convert YAML to TOML.
+    searchTitle: "YAML to TOML converter"
+    description: Turn a YAML configuration into TOML and inspect how nested settings are represented as tables.
 
   mac-address-generator:
     title: MAC address generator
-    description: Enter the quantity and prefix. MAC addresses will be generated in your chosen case (uppercase or lowercase)
+    searchTitle: "Bulk MAC address generator"
+    description: Generate sample MAC addresses with a chosen prefix, separator and letter case for test fixtures.
 
   json-diff:
     title: JSON diff
-    description: Compare two JSON objects and get the differences between them.
+    searchTitle: "JSON diff for objects and arrays"
+    description: Compare two JSON documents to inspect added, removed and changed values in nested objects and arrays.
 
   jwt-parser:
     title: JWT parser
-    description: Parse and decode your JSON Web Token (jwt) and display its content.
+    searchTitle: "JWT decoder for headers and claims"
+    description: Decode a JSON Web Token in your browser to read its header and claims. Check expiration values separately from signature verification.
 
   date-converter:
     title: Date-time converter
-    description: Convert date and time into the various different formats
+    searchTitle: "Unix timestamp and ISO date converter"
+    description: Convert Unix seconds, millisecond timestamps, ISO 8601 dates and Excel date values to compare times across logs and spreadsheets.
 
   phone-parser-and-formatter:
     title: Phone parser and formatter
-    description: Parse, validate and format phone numbers. Get information about the phone number, like the country code, type, etc.
+    searchTitle: "Phone number parser and formatter"
+    description: Parse a sample phone number, inspect its country code and compare national and international display formats.
 
   ipv4-subnet-calculator:
     title: IPv4 subnet calculator
-    description: Parse your IPv4 CIDR blocks and get all the info you need about your subnet.
+    searchTitle: "IPv4 CIDR subnet calculator"
+    description: Enter a host address and prefix length to find the network, subnet mask, broadcast address and address range.
 
   og-meta-generator:
     title: Open graph meta generator
-    description: Generate open-graph and socials HTML meta tags for your website.
+    searchTitle: "Open Graph meta tag generator"
+    description: Generate HTML meta tags from a page title, description and image URL to configure its social link preview.
 
   ipv6-ula-generator:
     title: IPv6 ULA generator
-    description: Generate your own local, non-routable IP addresses for your network according to RFC4193.
+    searchTitle: "IPv6 unique local address prefix generator"
+    description: Generate a candidate IPv6 ULA prefix from a MAC address when planning internal network addressing.
 
   hash-text:
     title: Hash text
-    description: 'Hash a text string using the function you need : MD5, SHA1, SHA256, SHA224, SHA512, SHA384, SHA3 or RIPEMD160'
+    searchTitle: "Text hash calculator for SHA-256, SHA-512 and MD5"
+    description: Compare hashes of the same input and copy a digest as hex, binary, Base64 or Base64url.
 
   json-to-toml:
     title: JSON to TOML
-    description: Parse and convert JSON to TOML.
+    searchTitle: "JSON to TOML converter"
+    description: Convert JSON configuration objects to TOML and inspect table names and value types before migrating a settings file.
 
   device-information:
     title: Device information
-    description: Get information about your current device (screen size, pixel-ratio, user agent, ...)
+    searchTitle: "Browser and device information"
+    description: Inspect the screen size, pixel ratio and User-Agent reported by this browser while troubleshooting a device-specific layout.
 
   pdf-signature-checker:
     title: PDF signature checker
-    description: Verify the signatures of a PDF file. A signed PDF file contains one or more signatures that may be used to determine whether the contents of the file have been altered since the file was signed.
+    searchTitle: "PDF digital signature checker"
+    description: Open a signed PDF to inspect its signature and signer information before reviewing the document.
 
   json-minify:
     title: JSON minify
-    description: Minify and compress your JSON by removing unnecessary whitespace.
+    searchTitle: "JSON minifier"
+    description: Remove formatting whitespace from JSON and copy the compact output for a single-line field or test payload.
 
   ulid-generator:
-    title: ULID generator
-    description: Generate random Universally Unique Lexicographically Sortable Identifier (ULID).
+    title: Bulk ULID generator
+    description: Generate 1 to 100 ULIDs in your browser. Copy one ID per line or a JSON array for test fixtures and database records.
 
   string-obfuscator:
     title: String obfuscator
-    description: Obfuscate a string (like a secret, an IBAN, or a token) to make it shareable and identifiable without revealing its content.
+    searchTitle: "Partial text masking tool"
+    description: Mask selected characters in a sample token or identifier and control how much of the original string remains visible.
 
   base-converter:
     title: Integer base converter
-    description: Convert a number between different bases (decimal, hexadecimal, binary, octal, base64, ...)
+    searchTitle: "Binary, decimal, octal and hex converter"
+    description: Enter an integer in one base and read its equivalent in other bases. Compare decimal 255 with hexadecimal FF and binary 11111111.
 
   yaml-to-json-converter:
     title: YAML to JSON converter
-    description: Simply convert YAML to JSON with this online live converter.
+    description: Convert YAML mappings and sequences to JSON objects and arrays. Check how quoted numbers and booleans appear in the output.
 
   uuid-generator:
     title: UUIDs generator
-    description: A Universally Unique Identifier (UUID) is a 128-bit number used to identify information in computer systems. The number of possible UUIDs is 16^32, which is 2^128 or about 3.4x10^38 (which is a lot!).
+    searchTitle: "UUID generator for v1, v3, v4 and v5"
+    description: Generate random v4 UUIDs, produce repeatable v3 or v5 IDs from a namespace and name, or copy the all-zero NIL UUID.
 
   ipv4-address-converter:
     title: IPv4 address converter
-    description: Convert an IP address into decimal, binary, hexadecimal, or even an IPv6 representation of it.
+    searchTitle: "IPv4 to decimal, binary and hex converter"
+    description: Convert a dotted IPv4 address to its integer, binary, hexadecimal and IPv6 representations when comparing network records.
 
   text-statistics:
     title: Text statistics
-    description: Get information about a text, the number of characters, the number of words, its size in bytes, ...
+    searchTitle: "Word, character and byte counter"
+    description: Count words, characters and bytes in a text sample when checking a field limit or comparing document lengths.
 
   text-to-nato-alphabet:
     title: Text to NATO alphabet
-    description: Transform text into the NATO phonetic alphabet for oral transmission.
+    searchTitle: "NATO phonetic alphabet translator"
+    description: Convert letters into NATO spelling words to read a callsign or reference number aloud.
 
   basic-auth-generator:
     title: Basic auth generator
-    description: Generate a base64 basic auth header from a username and password.
+    searchTitle: "HTTP Basic Authorization header generator"
+    description: Enter a test username and password to generate the Base64 credentials for an HTTP Basic Authorization header.
 
   text-to-unicode:
     title: Text to Unicode
-    description: Parse and convert text to unicode and vice-versa
+    searchTitle: "Text to Unicode and Unicode to text converter"
+    description: Convert text to decimal character references and decode those references back into text. For example, the letter A has the decimal value 65.
 
   ipv4-range-expander:
     title: IPv4 range expander
-    description: Given a start and an end IPv4 address, this tool calculates a valid IPv4 subnet along with its CIDR notation.
+    searchTitle: "IPv4 range to CIDR calculator"
+    description: Enter two IPv4 endpoints to find a covering CIDR block and compare its boundaries with the requested address range.
 
   text-diff:
     title: Text diff
-    description: Compare two texts and see the differences between them.
+    searchTitle: "Text diff checker"
+    description: Compare two versions of plain text to see insertions and deletions in configuration snippets, logs or copy.
 
   otp-generator:
     title: OTP code generator
-    description: Generate and validate time-based OTP (one time password) for multi-factor authentication.
+    searchTitle: "TOTP code generator and validator"
+    description: Generate a time-based one-time password from a test secret and validate a code while debugging an authenticator setup.
 
   url-encoder:
     title: Encode/decode URL-formatted strings
-    description: Encode text to URL-encoded format (also known as "percent-encoded"), or decode from it.
+    searchTitle: "URL encoder and decoder"
+    description: Percent-encode a query value or decode escaped text. Check spaces, ampersands and other reserved characters before assembling a URL.
 
   text-to-binary:
     title: Text to ASCII binary
-    description: Convert text to its ASCII binary representation and vice-versa.
+    searchTitle: "Text to binary and binary to text converter"
+    description: Convert ASCII text into binary character values or decode a binary sequence back into text.

@@ -6,7 +6,7 @@ test.describe('Tool - JSON to CSV', () => {
   });
 
   test('Has correct title', async ({ page }) => {
-    await expect(page).toHaveTitle('JSON to CSV - IT Tools');
+    await expect(page).toHaveTitle('JSON array to CSV converter | IT Tools · KAKA');
   });
 
   test('Provided json is converted to csv', async ({ page }) => {

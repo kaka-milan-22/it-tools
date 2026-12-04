@@ -2,5 +2,7 @@
   "siteName": "IT Tools · KAKA",
   "maintainer": "KAKA",
   "repository": "https://github.com/kaka-milan-22/it-tools",
-  "x": "https://x.com/kakadevops"
+  "x": "https://x.com/kakadevops",
+  "homeTitle": "Browser tools for developers",
+  "homeDescription": "Format JSON and YAML, convert Unix timestamps, calculate CIDR ranges and generate test IDs. Browse the tools by category or search by name."
 }

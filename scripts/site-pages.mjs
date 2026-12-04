@@ -7,17 +7,6 @@ const tag = (label, href) => `<a href="${escape(href)}">${escape(label)}</a>`;
 const paragraph = value => `<p>${escape(value)}</p>`;
 
 // Only these reference documents can opt in. New routes are private by default.
-const descriptions = {
-  'json-prettify': 'Format JSON or JSON5, sort nested object keys and adjust indentation before comparing API responses or configuration files.',
-  'base64-string-converter': 'Encode text as Base64 or decode it back to text. Standard and URL-safe alphabets have independent controls.',
-  'jwt-parser': 'Inspect the header and payload of a JSON Web Token in your browser. Read claims and timestamps without submitting a bearer token to a server.',
-  'hash-text': 'Compare text digests including SHA-256, SHA-512 and legacy hashes. Display the same digest in hexadecimal, binary, Base64 or Base64url.',
-  'uuid-generator': 'Generate v1, v3, v4, v5 or NIL UUIDs for fixtures and database keys. Use a namespace and name for repeatable identifiers.',
-  'crontab-generator': 'Read a cron schedule in plain language. Check weekday numbering, optional seconds and 12- or 24-hour display before configuring a job.',
-  'ipv4-subnet-calculator': 'Calculate the network, mask, broadcast address and address range for an IPv4 CIDR block directly in your browser.',
-  'yaml-prettify': 'Reformat YAML mappings and sequences, adjust indentation and optionally sort keys for configuration review.',
-};
-
 const referencePages = new Set(['git-memo', 'regex-memo']);
 export function sitePages(base, env) {
   if (!/^\/(?:[\w-]+\/)*$/.test(base)) throw new Error('BASE_URL must be a directory path');
@@ -34,15 +23,19 @@ export function sitePages(base, env) {
   const categories = JSON.parse(read('src/tools/categories.json'));
   const tools = new Map();
   const redirects = [];
+  const routesByDirectory = new Map();
   for (const directory of Object.values(categories).flat()) {
     const entry = read(`src/tools/${directory}/index.ts`);
     const slug = entry.match(/path: '\/([\w-]+)'/)[1];
     if (tools.has(slug)) throw new Error('Duplicate public tool route: ' + slug);
-    const field = key => entry.match(new RegExp(key + ": '([^']+)'"))?.[1] || messages[slug]?.[key === 'name' ? 'title' : key];
+    routesByDirectory.set(directory, slug);
+    const definition = messages[slug];
+    const title = definition?.searchTitle || definition?.title || entry.match(/name: '([^']+)'/)?.[1];
+    const desc = definition?.description || entry.match(/description: '([^']+)'/)?.[1];
     const guide = guides.get(slug);
-    if (!guide || !field('name') || !field('description')) throw new Error('Missing tool content: ' + slug);
+    if (!guide || !title || !desc) throw new Error('Missing tool content: ' + slug);
     const component = entry.match(/component: \(\) => import\('\.\/([^']+)'\)/)?.[1];
-    tools.set(slug, { title: field('name'), desc: descriptions[slug] || field('description'), component: '/src/tools/' + directory + '/' + component, ...guide });
+    tools.set(slug, { title, desc, component: '/src/tools/' + directory + '/' + component, ...guide });
     for (const [, alias] of (entry.match(/redirectFrom: \[([^\]]+)\]/)?.[1] || '').matchAll(/'\/([\w-]+)'/g)) redirects.push([alias, slug]);
   }
   if (tools.size !== guides.size) throw new Error('Unregistered tool guide');
@@ -54,7 +47,7 @@ export function sitePages(base, env) {
   const footer = '<nav aria-label="Site information">' + Object.entries(info).map(([slug, [title]]) => link(title, slug)).join(' · ') + '</nav>';
   const output = new Map();
   const sitemap = [];
-  function page(slug, title, desc, body, kind) {
+  function page(slug, title, desc, body, kind, directory = '') {
     const url = origin.origin + base + slug;
     const safe = referencePages.has(slug);
     const crumbs = [{ '@type': 'ListItem', position: 1, name: 'IT Tools', item: origin.origin + base }];
@@ -64,7 +57,7 @@ export function sitePages(base, env) {
       { '@type': 'BreadcrumbList', itemListElement: crumbs },
       { '@type': 'WebSite', '@id': website + '#website', name: brand.siteName, url: website, publisher: { '@id': maintainer['@id'] }, maintainer },
     ] };
-    const fullTitle = slug ? title + ' - IT Tools' : title;
+    const fullTitle = title + ' | ' + brand.siteName;
     const attrs = safe ? ` data-reference-path="${base}${slug}" data-beacon="${token}"` : '';
     const csp = [
       "default-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'none'",
@@ -85,15 +78,22 @@ export function sitePages(base, env) {
     ].join('\n');
     const bread = slug ? `<nav aria-label="Breadcrumb">${link('IT Tools', '')} / <span aria-current="page">${escape(title)}</span></nav>` : '';
     const article = `<article class="site-guide" id="site-guide"${attrs}>${bread}${body}${footer}</article>`;
-    output.set((slug || 'index') + '.html', { head, csp, body: `<main class="site-intro"><h1>${escape(title)}</h1>${paragraph(desc)}</main>${article}` });
+    output.set((slug || 'index') + '.html', { head, csp, body: `<main class="site-intro"><h1>${escape(title)}</h1>${paragraph(desc)}${directory}</main>${article}` });
     sitemap.push(url);
   }
-  page('', 'IT Tools for developers', 'Browser tools for formatting data, inspecting network ranges and converting developer files.', '<h2>Tool directory</h2>' + [...tools].map(([s, t]) => link(t.title, s)).join(' · '), 'CollectionPage');
+  const directory = Object.entries(categories).map(([category, entries]) => {
+    const items = entries.map(entry => {
+      const slug = routesByDirectory.get(entry);
+      return '<li>' + link(tools.get(slug).title, slug) + '</li>';
+    });
+    return '<section><h2>' + escape(category) + '</h2><ul>' + items.join('') + '</ul></section>';
+  }).join('');
+  page('', brand.homeTitle, brand.homeDescription, '', 'CollectionPage', directory);
   for (const [slug, tool] of tools) {
     const links = tool.related.map(s => link(tools.get(s).title, s));
     page(slug, tool.title, tool.desc, '<h2>Worked example</h2>' + paragraph(tool.usage) + '<h2>How it works and what to check</h2>' + paragraph(tool.detail) + '<h2>Related tools</h2>' + links.join(' · '), 'WebApplication');
   }
-  for (const [slug, [title, intro, detail]] of Object.entries(info)) {
+  for (const [slug, [title, intro, detail, section]] of Object.entries(info)) {
     let extra = '';
     if (slug === 'about') extra = [tag('tools.kakacn.com', website), tag('KAKA’s fork on GitHub', brand.repository), tag('KAKA on X', brand.x), link('Open source attribution', 'attribution')].join(' · ');
     if (slug === 'attribution') extra = [
@@ -104,11 +104,12 @@ export function sitePages(base, env) {
       tag('Deployment source', brand.repository), link('GNU GPL v3', 'LICENSE.txt'),
     ].join(' · ');
     if (slug === 'contact') {
+      extra = tag('Report a bug on GitHub', brand.repository + '/issues');
       const contact = env.SITE_CONTACT_URL && new URL(env.SITE_CONTACT_URL);
       if (contact && !['mailto:', 'https:'].includes(contact.protocol)) throw new Error('Invalid SITE_CONTACT_URL');
-      extra = contact ? tag('Contact the site operator', contact.href) : paragraph('A public operator contact has not yet been supplied.');
+      if (contact) extra += ' · ' + tag('Contact the site operator', contact.href);
     }
-    page(slug, title, intro, '<h2>' + escape(title) + '</h2>' + paragraph(detail) + extra, slug === 'contact' ? 'ContactPage' : slug === 'about' ? 'AboutPage' : 'WebPage');
+    page(slug, title, intro, '<h2>' + escape(section) + '</h2>' + paragraph(detail) + extra, slug === 'contact' ? 'ContactPage' : slug === 'about' ? 'AboutPage' : 'WebPage');
   }
   return {
     name: 'static-site-pages', enforce: 'post',
