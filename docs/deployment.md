@@ -4,12 +4,14 @@ Production uses the Git-connected Cloudflare Pages project `it-tools`. Its produ
 
 ## Build and preview
 
-From the repository root, use Node.js 20 and the pinned pnpm version.
+From the repository root, use Node.js 24.24.0 and the pinned pnpm version.
 
 ```sh
 corepack pnpm install --frozen-lockfile
 corepack pnpm build
 ```
+
+Pages reads the Node.js version from `.nvmrc`. Keep any dashboard `NODE_VERSION` override aligned with that file and set `PNPM_VERSION` to `9.11.0` when pinning the Pages installer.
 
 Publish the contents of `dist/`. The production build includes static SEO validation. To exercise Pages routing locally with Wrangler installed, run:
 

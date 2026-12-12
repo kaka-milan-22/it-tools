@@ -56,7 +56,7 @@
 
 ## 快速开始
 
-使用 Node.js 20 和 Corepack。仓库锁定的 pnpm 版本为 9.11.0。
+使用 Node.js 24.24.0 和 Corepack。仓库锁定的 pnpm 版本为 9.11.0。
 
 ```sh
 git clone https://github.com/kaka-milan-22/it-tools.git

@@ -56,7 +56,7 @@ This fork adds the following changes to its upstream baseline.
 
 ## Quick start
 
-Use Node.js 20 with Corepack. The repository pins pnpm 9.11.0.
+Use Node.js 24.24.0 with Corepack. The repository pins pnpm 9.11.0.
 
 ```sh
 git clone https://github.com/kaka-milan-22/it-tools.git
