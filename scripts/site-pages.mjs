@@ -96,6 +96,11 @@ export function sitePages(base, env) {
   for (const [slug, [title, intro, detail, section]] of Object.entries(info)) {
     let extra = '';
     if (slug === 'about') extra = [tag('tools.kakacn.com', website), tag('KAKA’s fork on GitHub', brand.repository), tag('KAKA on X', brand.x), link('Open source attribution', 'attribution')].join(' · ');
+    if (slug === 'about') {
+      extra += `<section aria-labelledby="related-project"><h2 id="related-project"><img src="${base}lingotap.png" alt="" width="32" height="32" loading="lazy"> LingoTap</h2>
+        <p>Learn English while browsing. Translate words in context and save vocabulary with the sentence you found it in.</p>
+        <a href="https://lingotap.kakacn.com/?utm_source=ittools&amp;utm_medium=referral&amp;utm_campaign=related_projects" rel="noopener noreferrer">Explore LingoTap</a></section>`;
+    }
     if (slug === 'attribution') extra = [
       tag('Corentin Thomasset on GitHub', 'https://github.com/CorentinTh'),
       tag('Upstream IT-Tools repository', 'https://github.com/CorentinTh/it-tools'),
