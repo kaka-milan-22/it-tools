@@ -24,6 +24,16 @@ try {
     await page.locator('[data-v-app] .tool-content > *').first().waitFor({ timeout: 10000 });
     assert.equal(await page.locator('[data-v-app] #site-guide h2').count(), 3, slug);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), slug + ' viewport overflow');
+    if (slug === 'benchmark-builder') {
+      const box = await page.locator('.tool-content table').locator('..').boundingBox();
+      assert(box.x >= 0 && box.x + box.width <= 390, 'Benchmark table clipped');
+      await page.getByPlaceholder('Unit (eg: ms)').fill('ms');
+      await expect(page.locator('.tool-content table')).toContainText('10ms (+2.5ms ; x1.333)');
+    }
+    if (slug === 'xml-formatter') {
+      await page.locator('[data-test-id=input]').fill('<service><port>443</port></service>');
+      assert.equal((await page.locator('[data-test-id=area-content]').innerText()).trim(), await page.locator('#site-guide pre').innerText());
+    }
     if (slug === 'json-prettify') {
       await page.getByPlaceholder('Paste your raw JSON here...').fill('{"z":2,"a":[1,2]}');
       const output = await page.locator('[data-test-id=area-content]').innerText();

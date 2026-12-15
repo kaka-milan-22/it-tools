@@ -12,3 +12,6 @@ html:has(#app:not([data-v-app])) { background: #1a1b1e; color: #e4e4e2; }
 }
 
 #app { display: flow-root; }
+
+.site-guide h3 { font-size: 1rem; margin-bottom: .25em; }
+.site-guide pre { overflow-x: auto; padding: 1em; background: #24282e; color: #e4e4e2; border-radius: 6px; }

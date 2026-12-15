@@ -86,6 +86,7 @@ const { copy: copyPassphrase } = useCopy({ source: passphrase, text: 'Mnemonic c
 
 <template>
   <div>
+    <p><strong>Test data only.</strong> Never enter a real recovery phrase or use these words to secure funds. Anyone with your recovery material may gain access to your wallet.</p>
     <n-grid cols="3" x-gap="12">
       <n-gi span="1">
         <c-select
