@@ -64,20 +64,20 @@ tools:
     description: Turn text into a terminal banner, choose a FIGlet font and adjust the output width before copying the result.
   regex-memo:
     title: Regex cheatsheet
-    searchTitle: "JavaScript regular expression cheat sheet"
-    description: Look up regex character classes, quantifiers and anchors when writing a JavaScript pattern.
+    searchTitle: "Regex Cheat Sheet for JavaScript"
+    description: Look up regular expression characters, escapes, anchors and quantifiers. See how a literal dot changes which filenames a JavaScript regex matches.
   regex-tester:
     title: Regex Tester
-    searchTitle: "JavaScript regex tester with capture groups"
-    description: Try a JavaScript regular expression against sample text, toggle flags and inspect match positions and capture groups.
+    searchTitle: "JavaScript Regex Tester and Match Checker"
+    description: Check a regex against sample text, toggle JavaScript flags and inspect match offsets, capture groups and the pattern diagram.
   email-normalizer:
     title: Email normalizer
     searchTitle: "Email address normalizer"
     description: Normalize sample email addresses using provider-specific rules before comparing entries in a contact list.
   safelink-decoder:
     title: Outlook Safelink decoder
-    searchTitle: "Microsoft Outlook Safe Links decoder"
-    description: Extract the original destination URL from a Microsoft Safe Links wrapper for inspection before opening the link.
+    searchTitle: "Microsoft Safe Links Decoder for Outlook"
+    description: Extract the original URL from an Outlook Safe Links email link without visiting the destination. Inspect the hostname and query before sharing.
   markdown-to-html:
     title: Markdown to HTML
     searchTitle: "Markdown to HTML converter"
@@ -116,7 +116,7 @@ tools:
   token-generator:
     title: Token generator
     searchTitle: "Random token generator"
-    description: Choose a length and combine letters, digits and symbols to generate a random string for a test account or API fixture.
+    description: Generate a random token for API tests. Set the length, choose letters, digits or symbols and refresh to create another sample.
 
     uppercase: Uppercase (ABC...)
     lowercase: Lowercase (abc...)
@@ -176,7 +176,7 @@ tools:
   http-status-codes:
     title: HTTP status codes
     searchTitle: "HTTP status code reference"
-    description: Look up HTTP response codes by class and read their meanings when investigating redirects, caching or server errors.
+    description: Search HTTP status codes by number or name. Compare redirects, cache responses and client or server errors while debugging an API.
 
   sql-prettify:
     title: SQL prettify and format
@@ -185,8 +185,8 @@ tools:
 
   benchmark-builder:
     title: Benchmark builder
-    searchTitle: "Benchmark results comparison calculator"
-    description: Enter repeated measurements for named suites and compare their execution times using the same unit.
+    searchTitle: "Benchmark Calculator for Execution Times"
+    description: Compare repeated timings across benchmark suites. See mean, variance and time relative to the fastest suite, then copy a Markdown table.
 
   git-memo:
     title: Git cheatsheet
@@ -200,8 +200,8 @@ tools:
 
   encryption:
     title: Encrypt / decrypt text
-    searchTitle: "Text encryption and decryption"
-    description: Encrypt a message with a passphrase or decrypt a compatible ciphertext. Choose AES, TripleDES, Rabbit or RC4 for the round trip.
+    searchTitle: "Encrypt and Decrypt Text with AES"
+    description: Try a CryptoJS AES round trip with test text and a passphrase. Check compatible ciphertext or explore legacy TripleDES, Rabbit and RC4 formats.
 
   random-port-generator:
     title: Random port generator
@@ -229,9 +229,9 @@ tools:
     description: Compute a message authentication code from a message, shared key and hash algorithm to check a signing implementation.
 
   bip39-generator:
-    title: BIP39 passphrase generator
-    searchTitle: "BIP39 mnemonic and entropy converter"
-    description: Convert hexadecimal entropy to a mnemonic, decode test words back to entropy and check the checksum against the selected word list.
+    title: BIP39 mnemonic generator
+    searchTitle: "BIP39 Mnemonic Generator for Test Data"
+    description: Convert test entropy to mnemonic words or check a BIP39 checksum. Never enter a real wallet recovery phrase, private key or secret entropy here.
 
   base64-file-converter:
     title: Base64 file converter
@@ -289,8 +289,8 @@ tools:
 
   html-entities:
     title: Escape HTML entities
-    searchTitle: "HTML entity encoder and decoder"
-    description: Escape characters such as ampersands and angle brackets for HTML text, or turn character references back into readable text.
+    searchTitle: "HTML Entity Encoder and Decoder"
+    description: Escape HTML characters such as ampersands, quotes and angle brackets. Decode the same five character references back to plain text.
 
   json-prettify:
     title: JSON prettify and format
@@ -334,8 +334,8 @@ tools:
 
   xml-formatter:
     title: XML formatter
-    searchTitle: "XML formatter and indenter"
-    description: Format compact XML and adjust indentation to inspect child elements and nested document structure.
+    searchTitle: "XML Formatter Online – Pretty Print XML"
+    description: Format XML online with adjustable indentation and inline text nodes. Preview nested tags, spot parsing errors and copy the formatted XML.
 
   temperature-converter:
     title: Temperature converter
@@ -467,8 +467,8 @@ tools:
 
   basic-auth-generator:
     title: Basic auth generator
-    searchTitle: "HTTP Basic Authorization header generator"
-    description: Enter a test username and password to generate the Base64 credentials for an HTTP Basic Authorization header.
+    searchTitle: "HTTP Basic Auth Header Generator"
+    description: Convert a test username and password to an HTTP Basic Authorization header. Copy the full header line and check the Base64 encoding.
 
   text-to-unicode:
     title: Text to Unicode

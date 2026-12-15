@@ -24,7 +24,7 @@ const rules: UseValidationRule<string>[] = [
 
 <template>
   <div important:flex-full important:flex-shrink-0 important:flex-grow-0>
-    <div flex justify-center>
+    <div flex flex-wrap justify-center gap-x-3>
       <n-form-item label="Collapse content:" label-placement="left">
         <n-switch v-model:value="collapseContent" />
       </n-form-item>

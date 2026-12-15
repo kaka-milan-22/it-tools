@@ -114,7 +114,7 @@ function copyAsBulletList() {
     </div>
   </n-scrollbar>
 
-  <div style="flex: 0 0 100%">
+  <div style="flex: 0 0 100%; min-width: 0">
     <div style="max-width: 600px; margin: 0 auto">
       <div mx-auto max-w-sm flex justify-center gap-3>
         <c-input-text v-model:value="unit" placeholder="Unit (eg: ms)" label="Unit" label-position="left" mb-4 />
@@ -133,7 +133,7 @@ function copyAsBulletList() {
 
       <c-table :data="results" :headers="header" />
 
-      <div mt-5 flex justify-center gap-3>
+      <div mt-5 flex flex-wrap justify-center gap-3>
         <c-button @click="copyAsMarkdown()">
           Copy as markdown table
         </c-button>

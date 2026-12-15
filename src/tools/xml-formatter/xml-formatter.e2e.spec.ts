@@ -6,7 +6,7 @@ test.describe('Tool - XML formatter', () => {
   });
 
   test('Has correct title', async ({ page }) => {
-    await expect(page).toHaveTitle('XML formatter and indenter | IT Tools · KAKA');
+    await expect(page).toHaveTitle('XML Formatter Online – Pretty Print XML | IT Tools · KAKA');
   });
 
   test('XML is converted into a human readable format', async ({ page }) => {

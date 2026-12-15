@@ -21,6 +21,13 @@ for (const icon of manifest.icons) {
   assert.equal(asset.origin, root.origin);
   assert(existsSync('dist/' + asset.pathname.slice(root.pathname.length)));
 }
+const metadata = new Map();
+const headings = new Set();
+const homeLinks = new Set();
+function snapshot(doc) {
+  return [doc.title, doc.querySelector('meta[name=description]').content, doc.querySelector('link[rel=canonical]').href,
+    doc.querySelector('h1').textContent, JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)];
+}
 const titles = new Set();
 const descriptions = new Set();
 let toolCount = 0;
@@ -52,7 +59,20 @@ for (const url of locations) {
     assert(doc.querySelector(`meta[name="${key}"],meta[property="${key}"]`)?.content, slug + ' ' + key);
   }
   const data = JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
-  assert.equal(data[1]['@type'], 'BreadcrumbList');
+  const heading = doc.querySelector('h1').textContent.trim();
+  assert(heading && !headings.has(heading), slug);
+  headings.add(heading);
+  assert.equal(data[0].name, heading, slug);
+  assert.equal(data[0].url, url.href, slug);
+  assert.equal(data[0].description, description, slug);
+  const trail = data.find(item => item['@type'] === 'BreadcrumbList');
+  if (slug) {
+    assert.deepEqual(trail.itemListElement.map(item => [item.position, item.item]), [[1, root.href], [2, url.href]], slug);
+  } else {
+    assert(!trail);
+    for (const link of doc.querySelectorAll('a[href]')) homeLinks.add(link.href);
+  }
+  metadata.set(url.pathname, snapshot(doc));
   if (data[0]['@type'] === 'WebApplication') {
     toolCount++;
     assert(doc.querySelector('nav[aria-label=Breadcrumb]'));
@@ -69,6 +89,7 @@ for (const url of locations) {
   }
   dom.window.close();
 }
+for (const url of locations.slice(1)) assert(homeLinks.has(url.href), 'Missing homepage link: ' + url.href);
 const guides = readFileSync('content/tool-guides.tsv', 'utf8').trim().split('\n');
 assert.equal(toolCount, guides.length);
 console.log(`${toolCount} tools, ${locations.length} unique canonical pages, ${linkCount} internal link and asset references passed`);
@@ -80,7 +101,9 @@ if (process.env.TEST_ORIGIN) {
     const response = await get(pathname);
     assert.equal(response.status, 200, pathname);
     assert(response.headers.get('content-type').includes('text/html'), pathname);
-    assert((await response.text()).includes(`href="${root.origin}${pathname}"`), pathname);
+    const live = new JSDOM(await response.text(), { url: root.origin + pathname });
+    assert.deepEqual(snapshot(live.window.document), metadata.get(pathname), pathname);
+    live.window.close();
   }
   for (const [path, type] of [['robots.txt', 'text/plain'], ['sitemap.xml', 'xml']]) {
     const response = await get(root.pathname + path);

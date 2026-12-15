@@ -16,8 +16,8 @@ export function sitePages(base, env) {
   const token = env.CLOUDFLARE_ANALYTICS_TOKEN || '';
   if (token && !/^[\da-f]{32}$/i.test(token)) throw new Error('Invalid Cloudflare beacon token');
   const guides = new Map(read('content/tool-guides.tsv').trim().split('\n').map(row => {
-    const [slug, usage, detail, related] = row.split('\t');
-    return [slug, { usage, detail, related: related.split(',') }];
+    const [slug, usage, detail, related, question, output] = row.split('\t');
+    return [slug, { usage, detail, question, output, related: related.split(',') }];
   }));
   const messages = parse(read('locales/en.yml')).tools;
   const categories = JSON.parse(read('src/tools/categories.json'));
@@ -54,7 +54,7 @@ export function sitePages(base, env) {
     if (slug) crumbs.push({ '@type': 'ListItem', position: 2, name: title, item: url });
     const schema = { '@context': 'https://schema.org', '@graph': [
       { '@type': kind, name: title, description: desc, url, isPartOf: { '@id': website + '#website' }, ...(kind === 'WebApplication' ? { applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', browserRequirements: 'JavaScript' } : {}) },
-      { '@type': 'BreadcrumbList', itemListElement: crumbs },
+      ...(slug ? [{ '@type': 'BreadcrumbList', itemListElement: crumbs }] : []),
       { '@type': 'WebSite', '@id': website + '#website', name: brand.siteName, url: website, publisher: { '@id': maintainer['@id'] }, maintainer },
     ] };
     const fullTitle = title + ' | ' + brand.siteName;
@@ -91,7 +91,12 @@ export function sitePages(base, env) {
   page('', brand.homeTitle, brand.homeDescription, '', 'CollectionPage', directory);
   for (const [slug, tool] of tools) {
     const links = tool.related.map(s => link(tools.get(s).title, s));
-    page(slug, tool.title, tool.desc, '<h2>Worked example</h2>' + paragraph(tool.usage) + '<h2>How it works and what to check</h2>' + paragraph(tool.detail) + '<h2>Related tools</h2>' + links.join(' · '), 'WebApplication');
+    const example = tool.output ? '<pre><code>' + escape(tool.output.replaceAll('\\n', '\n')) + '</code></pre>' : '';
+    const heading = tool.question ? 'FAQ' : 'How it works and what to check';
+    const question = tool.question ? '<h3>' + escape(tool.question) + '</h3>' : '';
+    page(slug, tool.title, tool.desc, '<h2>Worked example</h2>' + paragraph(tool.usage) + example
+      + '<h2>' + heading + '</h2>' + question + paragraph(tool.detail)
+      + '<h2>Related tools</h2>' + links.join(' · '), 'WebApplication');
   }
   for (const [slug, [title, intro, detail, section]] of Object.entries(info)) {
     let extra = '';
